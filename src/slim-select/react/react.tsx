@@ -21,7 +21,7 @@ import React, {
 } from 'react'
 import SlimSelectCore from '../index'
 import type { Config, Option, Optgroup } from '../index'
-import { dataStructureEqual } from '../helpers'
+import { dataStructureEqual, selectedIdsEqual } from '../helpers'
 
 export interface SlimSelectProps {
   data: (Partial<Option> | Partial<Optgroup>)[]
@@ -144,7 +144,7 @@ const SlimSelect = forwardRef<SlimSelectRef, SlimSelectProps>(
 
       const multi = multipleRef.current
       const newValue = multi
-        ? newVal.map((option) => option.value)
+        ? slimSelectRef.current.getSelected()
         : (newVal[0]?.value ?? '')
 
       const slimData = slimSelectRef.current.getData()
@@ -171,8 +171,7 @@ const SlimSelect = forwardRef<SlimSelectRef, SlimSelectProps>(
 
       const valueChanged =
         Array.isArray(newValue) && Array.isArray(currentValue)
-          ? JSON.stringify(newValue.sort()) !==
-            JSON.stringify(currentValue.sort())
+          ? !selectedIdsEqual(newValue, currentValue, slimSelectRef.current.settings.keepOrder)
           : currentValue !== newValue
 
       if (
