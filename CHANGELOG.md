@@ -5,6 +5,30 @@ All notable changes to Slim Select are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.8.0]
+
+### Fixed
+
+- `keepOrder`: `getSelected()`, `beforeChange`, and `afterChange` now follow the order options were clicked in. The
+  click order was lost from the third click on ([#728](https://github.com/brianvoe/slim-select/issues/728), also
+  reported in [#565](https://github.com/brianvoe/slim-select/issues/565) and
+  [#611](https://github.com/brianvoe/slim-select/issues/611)). Form submission still follows option order; the
+  `keepOrder` docs show how to submit in selection order
+- `keepOrder`: `setSelected()` with the same values in a new order now reorders the chips, and `setData()` keeps the
+  order when the new options have no ids
+- `events.search`: closing the dropdown, adding an option, or picking a result right after typing no longer replaces the
+  options with the results of an empty search ([#730](https://github.com/brianvoe/slim-select/issues/730))
+- A chip no longer goes missing when its item is removed and selected again before the chip finishes animating out
+- Replacing selected items in one `setSelected()` call no longer leaves the chips out of order, and chips now follow the
+  options when `setData()` reorders them
+
+### Changed
+
+- React and Vue: multi-select values are emitted in option order, or in click order with `keepOrder`. They used to be
+  sorted alphabetically, which also sorted the parent's array in place
+- Selected chips render faster in large multi-selects: selecting 1000 options at once takes less than half the time it
+  did in 4.7.0
+
 ## [4.7.0]
 
 ### Fixed
