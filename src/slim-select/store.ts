@@ -484,33 +484,21 @@ export default class Store {
     return dataSearch
   }
 
-  // Take in an array of options and reoder them based upon the selected order
+  // Take in an array of options and reorder them based upon the selected order
   public selectedOrderOptions(options: Option[]): Option[] {
-    const newOrder: Option[] = []
-    // setData can repeat an id when options share a value
-    new Set(this.selectedOrder).forEach((id) => {
-      const option = options.find((opt) => opt.id === id)
+    const remaining = new Map(options.map((option) => [option.id, option]))
+    const ordered: Option[] = []
+
+    // setData can repeat an id when options share a value, so each option is taken once
+    for (const id of this.selectedOrder) {
+      const option = remaining.get(id)
       if (option) {
-        newOrder.push(option)
+        ordered.push(option)
+        remaining.delete(id)
       }
-    })
+    }
 
-    // add any remaining options that were not in the selected order
-    options.forEach((option) => {
-      let isIn = false
-      newOrder.forEach((selectedOption) => {
-        if (option.id === selectedOption.id) {
-          isIn = true
-
-          return
-        }
-      })
-
-      if (!isIn) {
-        newOrder.push(option)
-      }
-    })
-
-    return newOrder
+    // Options missing from the selected order go last, in their original order
+    return ordered.concat(Array.from(remaining.values()))
   }
 }

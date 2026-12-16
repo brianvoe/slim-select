@@ -793,7 +793,7 @@ export default class Render {
 
   private renderMultipleValues(): void {
     // Get various pieces of data
-    let currentNodes = this.main.values.childNodes as NodeListOf<HTMLDivElement>
+    const currentNodes = this.main.values.childNodes as NodeListOf<HTMLDivElement>
     let selectedOptions = this.store.filter(
       (opt: Option) => {
         // Only grab options that are selected and display is true
@@ -859,23 +859,12 @@ export default class Render {
       selectedOptions = this.store.selectedOrderOptions(selectedOptions)
     }
 
-    // Loop through currentNodes and only include ones that are not in selectedIDs
-    let removeNodes: HTMLDivElement[] = []
-    for (let i = 0; i < currentNodes.length; i++) {
-      const node = currentNodes[i]
+    // Remove chips whose option is no longer selected
+    const selectedIds = new Set(selectedOptions.map((option) => option.id))
+    const removeNodes = Array.from(currentNodes).filter((node) => {
       const id = node.getAttribute('data-id')
-      if (id) {
-        // Check if id is in selectedOptions
-        const found = selectedOptions.filter((opt: Option) => {
-          return opt.id === id
-        }, false)
-
-        // If not found, add to removeNodes
-        if (!found.length) {
-          removeNodes.push(node)
-        }
-      }
-    }
+      return id && !selectedIds.has(id)
+    })
 
     const animationDuration = getAnimationTimeout(this.content.main, this.settings.timeoutDelay)
 
@@ -889,30 +878,29 @@ export default class Render {
       })
     }
 
-    // Add values that dont currently exist
-    currentNodes = this.main.values.childNodes as NodeListOf<HTMLDivElement>
+    // Chips that are animating out are not reused and do not count as a position
     const valueOut = this.classes.getFirst('valueOut')
-    for (let d = 0; d < selectedOptions.length; d++) {
-      // Chips that are animating out do not count as a position
-      const liveChip = Array.from(currentNodes).filter((node) => !node.classList.contains(valueOut))[d] ?? null
-      let shouldAdd = true
-      for (let i = 0; i < currentNodes.length; i++) {
-        if (selectedOptions[d].id === String(currentNodes[i].dataset.id)) {
-          const chip = currentNodes[i]
-          if (chip.classList.contains(valueOut)) {
-            continue
-          }
-          if (chip !== liveChip) {
-            this.main.values.insertBefore(chip, liveChip)
-          }
-          shouldAdd = false
-          break
-        }
+    const nextLiveChip = (node: Element | null): Element | null => {
+      while (node && node.classList.contains(valueOut)) {
+        node = node.nextElementSibling
       }
+      return node
+    }
+    const liveChips = new Map<string, HTMLDivElement>()
+    for (const node of Array.from(currentNodes)) {
+      if (node.dataset.id && !node.classList.contains(valueOut)) {
+        liveChips.set(node.dataset.id, node)
+      }
+    }
 
-      // If shouldAdd, insert it into the values container in the order of the selectedOptions
-      if (shouldAdd) {
-        this.main.values.insertBefore(this.multipleValue(selectedOptions[d]), liveChip)
+    // Place a chip for each selected option, in order, reusing existing chips
+    let next = nextLiveChip(this.main.values.firstElementChild)
+    for (const option of selectedOptions) {
+      const chip = liveChips.get(option.id) ?? this.multipleValue(option)
+      if (chip === next) {
+        next = nextLiveChip(chip.nextElementSibling)
+      } else {
+        this.main.values.insertBefore(chip, next)
       }
     }
 
@@ -928,12 +916,11 @@ export default class Render {
   }
 
   private getMinimumSelectionIds(): string[] {
-    let selected = this.store.getSelectedOptions()
-    if (this.settings.keepOrder) {
-      selected = this.store.selectedOrderOptions(selected)
-    }
-
-    return selected.slice(0, this.settings.minSelected).map((option) => option.id)
+    // getSelectedOptions is already in selection order when keepOrder is set
+    return this.store
+      .getSelectedOptions()
+      .slice(0, this.settings.minSelected)
+      .map((option) => option.id)
   }
 
   private getValueChips(): HTMLDivElement[] {
