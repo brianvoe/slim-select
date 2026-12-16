@@ -167,7 +167,7 @@ export default class SlimSelect {
 
     // Set store class
     const data = config.data ? config.data : this.select.getData()
-    this.store = new Store(this.settings.isMultiple ? 'multiple' : 'single', data)
+    this.store = new Store(this.settings.isMultiple ? 'multiple' : 'single', data, this.settings.keepOrder)
 
     // If data is passed update the original select element
     if (config.data) {
@@ -364,11 +364,7 @@ export default class SlimSelect {
   }
 
   public getSelected(): string[] {
-    let options = this.store.getSelectedOptions()
-    if (this.settings.keepOrder) {
-      options = this.store.selectedOrderOptions(options)
-    }
-    return options.map((option) => option.value)
+    return this.store.getSelectedValues()
   }
 
   // Will take in a string or array of strings and set the selected by either the id or value

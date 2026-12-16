@@ -366,6 +366,38 @@ describe('SlimSelect Module', () => {
     })
   })
 
+  describe('chips while a removed one animates out', () => {
+    const liveChips = () =>
+      Array.from(document.querySelectorAll('.ss-value:not(.ss-value-out) .ss-value-text'), (el) => el.textContent)
+
+    beforeEach(() => {
+      document.body.innerHTML = '<select multiple><option>A</option><option>B</option><option>C</option></select>'
+    })
+
+    test('reselecting the removed item shows its chip again', () => {
+      const slim = new SlimSelect({ select: 'select' })
+      slim.setSelected(['A', 'B'])
+      slim.setSelected(['B'])
+      slim.setSelected(['A', 'B'])
+      expect(liveChips()).toEqual(['A', 'B'])
+    })
+
+    test('an item added in its place goes in option order', () => {
+      const slim = new SlimSelect({ select: 'select' })
+      slim.setSelected(['A', 'B'])
+      slim.setSelected(['B', 'C'])
+      expect(liveChips()).toEqual(['B', 'C'])
+    })
+  })
+
+  test('chips follow the options when setData reorders them', () => {
+    document.body.innerHTML = '<select multiple></select>'
+    const option = (id: string) => ({ id, text: id, selected: true })
+    const slim = new SlimSelect({ select: 'select', data: ['A', 'B'].map(option) })
+    slim.setData(['B', 'C', 'A'].map(option))
+    expect(Array.from(document.querySelectorAll('.ss-value-text'), (el) => el.textContent)).toEqual(['B', 'C', 'A'])
+  })
+
   describe('keepOrder setting', () => {
     test('keepOrder: false returns values in DOM order (default)', () => {
       document.body.innerHTML = `
@@ -388,6 +420,10 @@ describe('SlimSelect Module', () => {
 
       // Should return in DOM order (how they appear in HTML)
       expect(slim.getSelected()).toEqual(['apple', 'banana', 'cherry'])
+      const change = vi.fn()
+      slim.selectEl.addEventListener('change', change)
+      slim.setSelected(['banana', 'cherry', 'apple'])
+      expect(change).not.toHaveBeenCalled()
     })
 
     test('keepOrder: true returns values in selection order', () => {
@@ -399,7 +435,9 @@ describe('SlimSelect Module', () => {
         </select>
       `
 
+      const afterChange = vi.fn()
       const slim = new SlimSelect({
+        events: { afterChange },
         select: '#test',
         settings: {
           keepOrder: true // Selection order
@@ -407,10 +445,50 @@ describe('SlimSelect Module', () => {
       })
 
       // Select in specific order: Cherry -> Apple -> Banana
-      slim.setSelected(['cherry', 'apple', 'banana'])
+      slim.setSelected(['cherry', 'apple', 'banana'], false)
 
       // Should return in the order they were selected (click order)
       expect(slim.getSelected()).toEqual(['cherry', 'apple', 'banana'])
+
+      const order = ['banana', 'cherry', 'apple']
+      slim.setSelected(order)
+      slim.setSelected(order)
+      expect(slim.getSelected()).toEqual(order)
+      expect(afterChange).toHaveBeenCalledTimes(1)
+      expect(afterChange.mock.calls[0][0]).toMatchObject(order.map((value) => ({ value })))
+      expect(Array.from(document.querySelectorAll('.ss-value-text'), (el) => el.textContent)).toEqual([
+        'Banana',
+        'Cherry',
+        'Apple'
+      ])
+    })
+
+    test('keepOrder appends new native selections', async () => {
+      document.body.innerHTML = '<select multiple><option>A</option><option>B</option><option>C</option></select>'
+      const slim = new SlimSelect({ select: 'select', settings: { keepOrder: true } })
+      slim.setSelected(['C', 'A'])
+      slim.selectEl.options[1].selected = true
+      slim.selectEl.dispatchEvent(new Event('change'))
+      await Promise.resolve()
+      expect(slim.getSelected()).toEqual(['C', 'A', 'B'])
+    })
+
+    test('keepOrder survives setData when the new options have no ids', () => {
+      document.body.innerHTML = '<select multiple><option>A</option><option>B</option><option>C</option></select>'
+      const slim = new SlimSelect({ select: 'select', settings: { keepOrder: true } })
+      slim.setSelected(['C', 'A'])
+      slim.setData([{ text: 'B' }, { text: 'A', selected: true }, { text: 'C', selected: true }])
+      expect(slim.getSelected()).toEqual(['C', 'A'])
+    })
+
+    test('keepOrder leaves the other chips in place while a removed chip animates out', () => {
+      document.body.innerHTML = '<select multiple><option>A</option><option>B</option><option>C</option></select>'
+      const slim = new SlimSelect({ select: 'select', settings: { keepOrder: true } })
+      slim.setSelected(['C', 'A', 'B'])
+      document.querySelector<HTMLElement>('.ss-value-delete')!.click()
+      const chips = Array.from(document.querySelectorAll('.ss-value'))
+      expect(chips.map((chip) => chip.textContent)).toEqual(['C', 'A', 'B'])
+      expect(chips.map((chip) => chip.classList.contains('ss-value-out'))).toEqual([true, false, false])
     })
 
     test('keepOrder: true preserves click order in getSelected', () => {
@@ -431,11 +509,20 @@ describe('SlimSelect Module', () => {
         }
       })
 
-      // Simulate user clicking options in random order
-      slim.setSelected(['5', '2', '4', '1'])
-
-      // Should maintain that exact order
+      const click = (n: number) => document.querySelectorAll<HTMLElement>('.ss-option')[n - 1].click()
+      const chips = () =>
+        Array.from(document.querySelectorAll('.ss-value:not(.ss-value-out) .ss-value-text'), (el) => el.textContent)
+      click(5)
+      click(2)
+      click(4)
+      click(1)
       expect(slim.getSelected()).toEqual(['5', '2', '4', '1'])
+      expect(chips()).toEqual(['Option 5', 'Option 2', 'Option 4', 'Option 1'])
+
+      click(2)
+      click(2)
+      expect(slim.getSelected()).toEqual(['5', '4', '1', '2'])
+      expect(chips()).toEqual(['Option 5', 'Option 4', 'Option 1', 'Option 2'])
     })
   })
 
