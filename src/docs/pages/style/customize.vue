@@ -79,9 +79,7 @@ export default defineComponent({
       }
     },
     updateVariables() {
-      const style = document.getElementById(
-        'dynamic-variables'
-      ) as HTMLStyleElement
+      const style = document.getElementById('dynamic-variables') as HTMLStyleElement
       if (!style) {
         return
       }
@@ -105,8 +103,7 @@ export default defineComponent({
           `
     },
     randomSpacing(): { spacingS: string; spacingM: string; spacingL: string } {
-      const randomFrom = <T,>(array: T[]): T =>
-        array[Math.floor(Math.random() * array.length)]
+      const randomFrom = <T,>(array: T[]): T => array[Math.floor(Math.random() * array.length)]
 
       // Harmonious s/m/l triples — always ordered with sensible gaps
       const spacingTriples: [number, number, number][] = [
@@ -156,53 +153,17 @@ export default defineComponent({
       ]
 
       // Height randomizer (reasonable ranges)
-      const heights = [
-        '25px',
-        '30px',
-        '35px',
-        '40px',
-        '45px',
-        '50px',
-        '55px',
-        '60px'
-      ]
-      const contentHeights = [
-        '200px',
-        '250px',
-        '300px',
-        '350px',
-        '400px',
-        '450px',
-        '500px'
-      ]
+      const heights = ['25px', '30px', '35px', '40px', '45px', '50px', '55px', '60px']
+      const contentHeights = ['200px', '250px', '300px', '350px', '400px', '450px', '500px']
 
       // Border radius randomizer
-      const borderRadii = [
-        '2px',
-        '4px',
-        '6px',
-        '8px',
-        '10px',
-        '12px',
-        '15px',
-        '20px'
-      ]
+      const borderRadii = ['2px', '4px', '6px', '8px', '10px', '12px', '15px', '20px']
 
       // Animation timing randomizer
-      const timings = [
-        '0.1s',
-        '0.15s',
-        '0.2s',
-        '0.25s',
-        '0.3s',
-        '0.4s',
-        '0.5s',
-        '0.6s'
-      ]
+      const timings = ['0.1s', '0.15s', '0.2s', '0.25s', '0.3s', '0.4s', '0.5s', '0.6s']
 
       // Random selection function
-      const randomFrom = (array: string[]) =>
-        array[Math.floor(Math.random() * array.length)]
+      const randomFrom = (array: string[]) => array[Math.floor(Math.random() * array.length)]
 
       // Update all variables with random values
       this.variables.primaryColor = randomFrom(colors)
@@ -270,11 +231,7 @@ export default defineComponent({
       }
 
       .randomize-btn {
-        background: linear-gradient(
-          135deg,
-          var(--color-primary),
-          var(--color-secondary)
-        );
+        background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
         border: none;
         transition: all 0.3s ease;
         box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
@@ -416,8 +373,7 @@ export default defineComponent({
   <div id="customize" class="content">
     <h2 class="header">customize</h2>
     <p class="intro">
-      Adjust the controls to preview your dropdown live, then copy the generated
-      css variables for your site.
+      Adjust the controls to preview your dropdown live, then copy the generated css variables for your site.
     </p>
 
     <!-- Live Examples -->
@@ -430,9 +386,7 @@ export default defineComponent({
     <div class="controls-section">
       <div class="controls-header">
         <h3>Controls</h3>
-        <button @click="randomizeVariables" class="randomize-btn">
-          🎲 Randomize
-        </button>
+        <button @click="randomizeVariables" class="randomize-btn">🎲 Randomize</button>
       </div>
 
       <!-- Colors Group -->
@@ -515,25 +469,13 @@ export default defineComponent({
 
           <div class="control-group">
             <label for="searchHeight">Search</label>
-            <input
-              id="searchHeight"
-              type="text"
-              v-model="variables.searchHeight"
-              disabled
-              placeholder="30px"
-            />
+            <input id="searchHeight" type="text" v-model="variables.searchHeight" disabled placeholder="30px" />
             <span class="default-value">Default: var(--ss-main-height)</span>
           </div>
 
           <div class="control-group">
             <label for="optionHeight">Option</label>
-            <input
-              id="optionHeight"
-              type="text"
-              v-model="variables.optionHeight"
-              disabled
-              placeholder="40px"
-            />
+            <input id="optionHeight" type="text" v-model="variables.optionHeight" disabled placeholder="40px" />
             <span class="default-value">Default: var(--ss-main-height)</span>
           </div>
         </div>
@@ -615,9 +557,7 @@ export default defineComponent({
     <!-- Generated CSS -->
     <div class="generated-css">
       <h3>Copy for your site</h3>
-      <p class="generated-css-hint">
-        Replace <code>#root</code> with your app's wrapper if needed.
-      </p>
+      <p class="generated-css-hint">Replace <code>#root</code> with your app's wrapper if needed.</p>
       <HighlightStyle language="css">
         <pre>
           #root {

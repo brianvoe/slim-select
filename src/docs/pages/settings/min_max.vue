@@ -121,9 +121,7 @@ export default defineComponent({
         Value remove buttons and clear-all are hidden; users cannot deselect below the minimum from the list or pills
       </dd>
       <dt>Clear-all</dt>
-      <dd>
-        With <code>allowDeselect</code>, clears down to <code>minSelected</code> (does not wipe past the minimum)
-      </dd>
+      <dd>With <code>allowDeselect</code>, clears down to <code>minSelected</code> (does not wipe past the minimum)</dd>
     </dl>
 
     <h3>Rank your top features (min and max)</h3>
@@ -186,8 +184,8 @@ export default defineComponent({
 
     <h3>Pick available shifts (min with clear)</h3>
     <p class="hint">
-      Scheduling form: at least 2 days required. <code>allowDeselect</code> is on — use the field-level clear
-      button to drop extras while keeping 2, or remove pills until you hit the floor.
+      Scheduling form: at least 2 days required. <code>allowDeselect</code> is on — use the field-level clear button to
+      drop extras while keeping 2, or remove pills until you hit the floor.
     </p>
     <div class="minmax-demo">
       <label for="minmax-shifts">Available days</label>

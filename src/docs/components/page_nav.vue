@@ -58,9 +58,7 @@ export default defineComponent({
     },
     scanSections() {
       const root = document.querySelector('.app-content')
-      const blocks = root
-        ? Array.from(root.querySelectorAll<HTMLElement>('.content[id]'))
-        : []
+      const blocks = root ? Array.from(root.querySelectorAll<HTMLElement>('.content[id]')) : []
 
       let next: { id: string; label: string }[]
 
@@ -70,9 +68,7 @@ export default defineComponent({
       } else if (blocks.length === 1) {
         // Single-content page (frameworks…): build from its headings instead
         const block = blocks[0]
-        const heads = Array.from(
-          block.querySelectorAll<HTMLElement>(':scope > h2.header, :scope > h3')
-        )
+        const heads = Array.from(block.querySelectorAll<HTMLElement>(':scope > h2.header, :scope > h3'))
         if (heads.length > 1) {
           const used = new Set<string>()
           next = heads.map((h) => {
@@ -93,9 +89,7 @@ export default defineComponent({
         next = []
       }
 
-      const unchanged =
-        next.length === this.sections.length &&
-        next.every((s, i) => s.id === this.sections[i]?.id)
+      const unchanged = next.length === this.sections.length && next.every((s, i) => s.id === this.sections[i]?.id)
 
       if (!unchanged) {
         this.sections = next
@@ -184,9 +178,7 @@ export default defineComponent({
       if (!this.sections.length || !this.slim) {
         return
       }
-      const line =
-        ((document.querySelector('.app-header') as HTMLElement | null)
-          ?.offsetHeight ?? 64) + 16
+      const line = ((document.querySelector('.app-header') as HTMLElement | null)?.offsetHeight ?? 64) + 16
       let current = this.sections[0].id
       for (const section of this.sections) {
         const el = document.getElementById(section.id)

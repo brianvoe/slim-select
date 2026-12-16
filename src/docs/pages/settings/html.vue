@@ -261,9 +261,7 @@ export default defineComponent({
     <div class="html-demo">
       <label for="html-native">Priority</label>
       <select id="html-native" ref="nativeHtml">
-        <option value="low" data-html="<span class='html-demo-status html-demo-status--done'></span> Low">
-          Low
-        </option>
+        <option value="low" data-html="<span class='html-demo-status html-demo-status--done'></span> Low">Low</option>
         <option value="medium" data-html="<span class='html-demo-status html-demo-status--progress'></span> Medium">
           Medium
         </option>

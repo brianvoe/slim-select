@@ -173,35 +173,14 @@ export default defineComponent({
       <dt>Title</dt>
       <dd>Associated <code>&lt;label&gt;</code> text — override with <code>modalTitle</code></dd>
       <dt>Size</dt>
-      <dd>
-        <code>--ss-modal-width</code> (min(90vw, 400px)),
-        <code>--ss-modal-height</code> (85vh)
-      </dd>
+      <dd><code>--ss-modal-width</code> (min(90vw, 400px)), <code>--ss-modal-height</code> (85vh)</dd>
     </dl>
 
     <div class="modal-demo">
       <div class="modal-controls">
-        <button
-          type="button"
-          :class="{ active: modal === 'off' }"
-          @click="setModal('off')"
-        >
-          off
-        </button>
-        <button
-          type="button"
-          :class="{ active: modal === 'on' }"
-          @click="setModal('on')"
-        >
-          on
-        </button>
-        <button
-          type="button"
-          :class="{ active: modal === 'mobile' }"
-          @click="setModal('mobile')"
-        >
-          mobile
-        </button>
+        <button type="button" :class="{ active: modal === 'off' }" @click="setModal('off')">off</button>
+        <button type="button" :class="{ active: modal === 'on' }" @click="setModal('on')">on</button>
+        <button type="button" :class="{ active: modal === 'mobile' }" @click="setModal('mobile')">mobile</button>
       </div>
 
       <div class="modal-selects row">
@@ -209,11 +188,7 @@ export default defineComponent({
           <label for="modal-select-small">Small list (3 options)</label>
           <select id="modal-select-small" ref="modalSelectSmall">
             <option data-placeholder="true"></option>
-            <option
-              v-for="option in smallOptions"
-              :key="option.value"
-              :value="option.value"
-            >
+            <option v-for="option in smallOptions" :key="option.value" :value="option.value">
               {{ option.text }}
             </option>
           </select>
@@ -223,11 +198,7 @@ export default defineComponent({
           <label for="modal-select-large">Large list (50 options)</label>
           <select id="modal-select-large" ref="modalSelectLarge">
             <option data-placeholder="true"></option>
-            <option
-              v-for="option in largeOptions"
-              :key="option.value"
-              :value="option.value"
-            >
+            <option v-for="option in largeOptions" :key="option.value" :value="option.value">
               {{ option.text }}
             </option>
           </select>
@@ -235,7 +206,7 @@ export default defineComponent({
       </div>
 
       <HighlightStyle language="javascript">
-      <pre>
+        <pre>
         new SlimSelect({
           select: '#selectElement',
           settings: {

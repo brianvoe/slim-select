@@ -74,8 +74,6 @@ export function activeHeaderId(path: string): string | null {
   if (path === '/') {
     return null
   }
-  const item = headerItems.find(
-    (h) => h.path === path || h.children?.some((c) => c.path === path)
-  )
+  const item = headerItems.find((h) => h.path === path || h.children?.some((c) => c.path === path))
   return item?.id ?? null
 }

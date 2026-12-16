@@ -189,13 +189,13 @@ export default defineComponent({
       clicks, and keyboard-friendly option selection.
     </p>
     <p>
-      Style the dropdown by setting SlimSelect CSS variables on <code>.menu-nav-slim</code> — colors, spacing,
-      option height, and border radius all come from the standard <code>--ss-*</code> tokens. No extra
+      Style the dropdown by setting SlimSelect CSS variables on <code>.menu-nav-slim</code> — colors, spacing, option
+      height, and border radius all come from the standard <code>--ss-*</code> tokens. No extra
       <code>.ss-content</code> or <code>.ss-option</code> overrides are needed.
     </p>
     <p>
-      A small amount of layout CSS is still required to hide <code>.ss-main</code> and position the content mount
-      point below your custom button.
+      A small amount of layout CSS is still required to hide <code>.ss-main</code> and position the content mount point
+      below your custom button.
     </p>
     <p>
       If you do not need a fully custom button, you can skip most of this by styling

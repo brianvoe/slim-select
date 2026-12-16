@@ -12,9 +12,7 @@ const BASIC_DATA = [
   { value: '3', text: 'Option 3' }
 ]
 
-async function expectSlimSelect(
-  ref: React.RefObject<SlimSelectRef | null>
-): Promise<SlimSelect> {
+async function expectSlimSelect(ref: React.RefObject<SlimSelectRef | null>): Promise<SlimSelect> {
   await waitFor(() => {
     expect(ref.current?.slimSelect).toBeInstanceOf(SlimSelect)
   })
@@ -52,9 +50,7 @@ describe('SlimSelect React Component', () => {
     })
 
     test('renders with multiple attribute when multiple prop is true', () => {
-      const { container } = render(
-        <SlimSelectReact data={EMPTY_DATA} multiple />
-      )
+      const { container } = render(<SlimSelectReact data={EMPTY_DATA} multiple />)
       const select = container.querySelector('select')
       expect(select?.hasAttribute('multiple')).toBe(true)
     })
@@ -67,14 +63,7 @@ describe('SlimSelect React Component', () => {
       const TestComponent = () => {
         const [value, setValue] = useState('2')
 
-        return (
-          <SlimSelectReact
-            ref={ref}
-            value={value}
-            onChange={(val) => setValue(val as string)}
-            data={BASIC_DATA}
-          />
-        )
+        return <SlimSelectReact ref={ref} value={value} onChange={(val) => setValue(val as string)} data={BASIC_DATA} />
       }
 
       render(<TestComponent />)
@@ -344,14 +333,7 @@ describe('SlimSelect React Component', () => {
           return () => clearTimeout(timer)
         }, [])
 
-        return (
-          <SlimSelectReact
-            ref={ref}
-            value="b"
-            onChange={() => {}}
-            data={data}
-          />
-        )
+        return <SlimSelectReact ref={ref} value="b" onChange={() => {}} data={data} />
       }
 
       render(<TestComponent />)
@@ -505,17 +487,13 @@ describe('SlimSelect React Component', () => {
       const slim = await expectSlimSelect(ref)
 
       const data = slim.getData()
-      const hasPlaceholder = (data as Option[]).some(
-        (opt: any) => opt.placeholder
-      )
+      const hasPlaceholder = (data as Option[]).some((opt: any) => opt.placeholder)
       expect(hasPlaceholder).toBe(true)
 
       const selectedValues = slim.getSelected()
       expect(selectedValues).toEqual([''])
 
-      const hasValidOptionSelected = selectedValues.some(
-        (val) => val !== '' && ['1', '2'].includes(val)
-      )
+      const hasValidOptionSelected = selectedValues.some((val) => val !== '' && ['1', '2'].includes(val))
       expect(hasValidOptionSelected).toBe(false)
     })
 
@@ -524,37 +502,23 @@ describe('SlimSelect React Component', () => {
 
       const TestComponent = () => {
         const [value, setValue] = useState('banana')
-        return (
-          <SlimSelectReact
-            ref={ref}
-            value={value}
-            onChange={(val) => setValue(val as string)}
-            data={BASIC_DATA}
-          />
-        )
+        return <SlimSelectReact ref={ref} value={value} onChange={(val) => setValue(val as string)} data={BASIC_DATA} />
       }
 
       const { container } = render(<TestComponent />)
       const slim = await expectSlimSelect(ref)
 
       const data = slim.getData()
-      const hasPlaceholder = (data as Option[]).some(
-        (opt: any) => opt.placeholder
-      )
+      const hasPlaceholder = (data as Option[]).some((opt: any) => opt.placeholder)
       expect(hasPlaceholder).toBe(true)
 
       const slimMain = container.querySelector('.ss-main') as HTMLElement
       expect(slimMain).toBeDefined()
 
       const selectedOptions = (slim as any).store.getSelectedOptions()
-      const hasPlaceholderSelected = selectedOptions.some(
-        (opt: any) => opt.placeholder && opt.selected
-      )
+      const hasPlaceholderSelected = selectedOptions.some((opt: any) => opt.placeholder && opt.selected)
       const hasValidOptionSelected = selectedOptions.some(
-        (opt: any) =>
-          opt.selected &&
-          !opt.placeholder &&
-          ['1', '2', '3'].includes(opt.value)
+        (opt: any) => opt.selected && !opt.placeholder && ['1', '2', '3'].includes(opt.value)
       )
 
       expect(hasPlaceholderSelected).toBe(true)
@@ -590,13 +554,7 @@ describe('SlimSelect React Component', () => {
       const ref = createRef<SlimSelectRef>()
 
       render(
-        <SlimSelectReact
-          ref={ref}
-          value={['banana', 'apple']}
-          onChange={onChangeMock}
-          multiple
-          data={BASIC_DATA}
-        />
+        <SlimSelectReact ref={ref} value={['banana', 'apple']} onChange={onChangeMock} multiple data={BASIC_DATA} />
       )
 
       const slim = await expectSlimSelect(ref)

@@ -32,10 +32,7 @@ export interface MutationFlags {
  * The observer watches the <select> with subtree: true, so mutations can
  * target the select itself or any child <option> / <optgroup>.
  */
-export function classifyMutations(
-  mutations: MutationRecord[],
-  select: HTMLSelectElement
-): MutationFlags {
+export function classifyMutations(mutations: MutationRecord[], select: HTMLSelectElement): MutationFlags {
   const flags: MutationFlags = {
     classChanged: false,
     titleChanged: false,
@@ -64,10 +61,7 @@ export function classifyMutations(
         // (e.g. appendChild + select.value = 'x'). Without this, we'd only
         // run structure sync and miss that selection also changed.
         for (const n of Array.from(m.addedNodes)) {
-          if (
-            n.nodeName === 'OPTION' &&
-            (n as HTMLOptionElement).value === select.value
-          ) {
+          if (n.nodeName === 'OPTION' && (n as HTMLOptionElement).value === select.value) {
             flags.selectionChanged = true
             break
           }

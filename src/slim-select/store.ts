@@ -17,18 +17,15 @@ export class Option {
 
   constructor(option: Partial<Option>) {
     this.id = !option.id || option.id === '' ? generateID() : option.id
-    this.value =
-      option.value === undefined ? option.text || '' : option.value || ''
+    this.value = option.value === undefined ? option.text || '' : option.value || ''
     this.text = option.text || ''
     this.html = option.html || ''
-    this.defaultSelected =
-      option.defaultSelected !== undefined ? option.defaultSelected : false
+    this.defaultSelected = option.defaultSelected !== undefined ? option.defaultSelected : false
     this.selected = option.selected !== undefined ? option.selected : false
     this.display = option.display !== undefined ? option.display : true
     this.disabled = option.disabled !== undefined ? option.disabled : false
     this.mandatory = option.mandatory !== undefined ? option.mandatory : false
-    this.placeholder =
-      option.placeholder !== undefined ? option.placeholder : false
+    this.placeholder = option.placeholder !== undefined ? option.placeholder : false
     this.class = option.class || ''
     this.style = option.style || ''
     this.data = copyOptionData(option.data)
@@ -44,8 +41,7 @@ export class Optgroup {
   constructor(optgroup: Partial<Optgroup>) {
     this.id = !optgroup.id || optgroup.id === '' ? generateID() : optgroup.id
     this.label = optgroup.label || ''
-    this.selectAll =
-      optgroup.selectAll === undefined ? false : optgroup.selectAll
+    this.selectAll = optgroup.selectAll === undefined ? false : optgroup.selectAll
     this.closable = optgroup.closable || 'off'
 
     // If options exist, loop through options and create new option class
@@ -69,11 +65,7 @@ export default class Store {
   /** Baseline option list — restored when search is cleared (API results are temporary). */
   private catalog: (Option | Optgroup)[] | null = null
 
-  constructor(
-    type: 'single' | 'multiple',
-    data: (Partial<Option> | Partial<Optgroup>)[],
-    keepOrder = false
-  ) {
+  constructor(type: 'single' | 'multiple', data: (Partial<Option> | Partial<Optgroup>)[], keepOrder = false) {
     this.selectType = type
     this.keepOrder = type === 'multiple' && keepOrder
     this.setData(data)
@@ -81,9 +73,7 @@ export default class Store {
   }
 
   // Validate DataArrayPartial
-  public validateDataArray(
-    data: (Partial<Option> | Partial<Optgroup>)[]
-  ): Error | null {
+  public validateDataArray(data: (Partial<Option> | Partial<Optgroup>)[]): Error | null {
     if (!Array.isArray(data)) {
       return new Error('Data must be an array')
     }
@@ -130,9 +120,7 @@ export default class Store {
     return null
   }
 
-  public partialToFullData(
-    data: (Partial<Option> | Partial<Optgroup>)[]
-  ): (Option | Optgroup)[] {
+  public partialToFullData(data: (Partial<Option> | Partial<Optgroup>)[]): (Option | Optgroup)[] {
     let dataFinal: (Option | Optgroup)[] = []
     data.forEach((dataObj) => {
       if (!dataObj) {
@@ -180,9 +168,7 @@ export default class Store {
           label: item.label,
           selectAll: item.selectAll,
           closable: item.closable,
-          options: item.options.map((option) =>
-            new Option(option instanceof Option ? { ...option } : option)
-          )
+          options: item.options.map((option) => new Option(option instanceof Option ? { ...option } : option))
         })
       }
 
@@ -190,25 +176,15 @@ export default class Store {
     })
   }
 
-  private optionMatchesSelected(
-    candidate: Option,
-    selected: Option
-  ): boolean {
+  private optionMatchesSelected(candidate: Option, selected: Option): boolean {
     if (candidate.id === selected.id) {
       return true
     }
 
-    return (
-      selected.value !== '' &&
-      candidate.value !== '' &&
-      candidate.value === selected.value
-    )
+    return selected.value !== '' && candidate.value !== '' && candidate.value === selected.value
   }
 
-  private findOptionInData(
-    data: (Option | Optgroup)[],
-    selected: Option
-  ): Option | null {
+  private findOptionInData(data: (Option | Optgroup)[], selected: Option): Option | null {
     for (const item of data) {
       if (item instanceof Option) {
         if (this.optionMatchesSelected(item, selected)) {
@@ -227,10 +203,7 @@ export default class Store {
     return null
   }
 
-  public setData(
-    data: (Partial<Option> | Partial<Optgroup>)[],
-    preserveSelected: boolean = false
-  ) {
+  public setData(data: (Partial<Option> | Partial<Optgroup>)[], preserveSelected: boolean = false) {
     // Convert new data to full data array
     const newData = this.partialToFullData(data)
 
@@ -251,9 +224,7 @@ export default class Store {
       // Add missing selected options to the beginning of the data
       this.data = [...missingSelected, ...newData]
 
-      const allowEmptySelection =
-        this.selectType === 'single' &&
-        selectedOptionsBeforeUpdate.length === 0
+      const allowEmptySelection = this.selectType === 'single' && selectedOptionsBeforeUpdate.length === 0
       const selectedIds = selectedOptionsBeforeUpdate.map((selected) => {
         const match = this.findOptionInData(this.data, selected)
         return match ? match.id : selected.id
@@ -297,11 +268,7 @@ export default class Store {
   // each option and set the selected property to true
   // but also clean selected by determining selectType
   // When allowEmptySelection is true (e.g. after search with no prior selection), single select will not auto-select the first option
-  public setSelectedBy(
-    selectedType: 'id' | 'value',
-    selectedValues: string[],
-    allowEmptySelection: boolean = false
-  ) {
+  public setSelectedBy(selectedType: 'id' | 'value', selectedValues: string[], allowEmptySelection: boolean = false) {
     let firstOption: Partial<Option> | null = null
     let hasSelected = false
     const selectedObjects: Partial<Option>[] = []
@@ -315,9 +282,7 @@ export default class Store {
           }
 
           let optionValue = option[selectedType] || ''
-          option.selected = hasSelected
-            ? false
-            : selectedValues.includes(optionValue)
+          option.selected = hasSelected ? false : selectedValues.includes(optionValue)
 
           // If the option is selected, set hasSelected to true
           // for single based selects
@@ -337,9 +302,7 @@ export default class Store {
           firstOption = dataObj
         }
 
-        dataObj.selected = hasSelected
-          ? false
-          : selectedValues.includes(dataObj[selectedType])
+        dataObj.selected = hasSelected ? false : selectedValues.includes(dataObj[selectedType])
 
         // If the option is selected, set hasSelected to true
         // for single based selects
@@ -354,22 +317,14 @@ export default class Store {
     }
 
     // If no options are selected, select the first option (unless allowEmptySelection, e.g. after search with no selection)
-    if (
-      this.selectType === 'single' &&
-      firstOption &&
-      !hasSelected &&
-      !allowEmptySelection
-    ) {
+    if (this.selectType === 'single' && firstOption && !hasSelected && !allowEmptySelection) {
       firstOption.selected = true
       selectedObjects.push(firstOption)
     }
 
     // Put together a list of selected ids in the order of the selected values
     const selectedIds = selectedValues.map((value) => {
-      return (
-        selectedObjects.find((option) => option[selectedType] === value)?.id ||
-        ''
-      )
+      return selectedObjects.find((option) => option[selectedType] === value)?.id || ''
     })
 
     this.selectedOrder = selectedIds
@@ -450,10 +405,7 @@ export default class Store {
   }
 
   // Take in search string and return filtered list of values
-  public search(
-    search: string,
-    searchFilter: (opt: Option, search: string) => boolean
-  ): (Option | Optgroup)[] {
+  public search(search: string, searchFilter: (opt: Option, search: string) => boolean): (Option | Optgroup)[] {
     search = search.trim()
 
     // If search is empty, return all data
@@ -462,15 +414,16 @@ export default class Store {
     }
 
     // Run filter with search function (read-only view for render)
-    return this.filter((opt: Option): boolean => {
-      return searchFilter(opt, search)
-    }, true, false)
+    return this.filter(
+      (opt: Option): boolean => {
+        return searchFilter(opt, search)
+      },
+      true,
+      false
+    )
   }
 
-  private createOptgroupView(
-    source: Optgroup,
-    options: Option[]
-  ): Optgroup {
+  private createOptgroupView(source: Optgroup, options: Option[]): Optgroup {
     const view = new Optgroup({
       id: source.id,
       label: source.label,

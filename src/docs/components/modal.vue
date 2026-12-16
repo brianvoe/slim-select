@@ -222,12 +222,7 @@ export default defineComponent({
 <template>
   <Teleport to="body">
     <Transition name="docs-modal-fade" appear>
-      <div
-        v-if="open"
-        class="docs-modal"
-        :style="{ zIndex }"
-        @click.self="onBackdropClick"
-      >
+      <div v-if="open" class="docs-modal" :style="{ zIndex }" @click.self="onBackdropClick">
         <div
           class="docs-modal-dialog"
           role="dialog"
@@ -241,13 +236,7 @@ export default defineComponent({
                 <h3 v-if="title" :id="titleId">{{ title }}</h3>
               </slot>
             </div>
-            <button
-              v-if="showClose"
-              type="button"
-              class="docs-modal-close"
-              aria-label="Close"
-              @click="close"
-            >
+            <button v-if="showClose" type="button" class="docs-modal-close" aria-label="Close" @click="close">
               &times;
             </button>
           </div>

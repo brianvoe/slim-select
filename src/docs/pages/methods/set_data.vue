@@ -4,30 +4,8 @@ import HighlightStyle from '../../components/highlight_style.vue'
 
 import SlimSelect, { Option, Optgroup } from '@/slim-select'
 
-const FIRST_NAMES = [
-  'Alex',
-  'Jordan',
-  'Taylor',
-  'Morgan',
-  'Casey',
-  'Riley',
-  'Quinn',
-  'Avery',
-  'Parker',
-  'Reese'
-]
-const LAST_NAMES = [
-  'Smith',
-  'Johnson',
-  'Williams',
-  'Brown',
-  'Jones',
-  'Garcia',
-  'Miller',
-  'Davis',
-  'Wilson',
-  'Moore'
-]
+const FIRST_NAMES = ['Alex', 'Jordan', 'Taylor', 'Morgan', 'Casey', 'Riley', 'Quinn', 'Avery', 'Parker', 'Reese']
+const LAST_NAMES = ['Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Garcia', 'Miller', 'Davis', 'Wilson', 'Moore']
 
 function pick<T>(items: T[]): T {
   return items[Math.floor(Math.random() * items.length)]

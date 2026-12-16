@@ -38,22 +38,19 @@ describe('animations', () => {
   })
 
   test('getAnimationDuration reads css variable', () => {
-    document.body.innerHTML =
-      '<div id="anim" style="--ss-animation-timing: 150ms"></div>'
+    document.body.innerHTML = '<div id="anim" style="--ss-animation-timing: 150ms"></div>'
     const el = document.getElementById('anim') as HTMLElement
     expect(getAnimationDuration(el)).toBe(150)
   })
 
   test('getAnimationTimeout uses css duration plus buffer', () => {
-    document.body.innerHTML =
-      '<div id="anim" style="--ss-animation-timing: 200ms"></div>'
+    document.body.innerHTML = '<div id="anim" style="--ss-animation-timing: 200ms"></div>'
     const el = document.getElementById('anim') as HTMLElement
     expect(getAnimationTimeout(el)).toBe(200 + ANIMATION_TIMEOUT_BUFFER_MS)
   })
 
   test('getAnimationTimeout never goes below css-driven timeout', () => {
-    document.body.innerHTML =
-      '<div id="anim" style="--ss-animation-timing: 300ms"></div>'
+    document.body.innerHTML = '<div id="anim" style="--ss-animation-timing: 300ms"></div>'
     const el = document.getElementById('anim') as HTMLElement
     expect(getAnimationTimeout(el, 100)).toBe(300 + ANIMATION_TIMEOUT_BUFFER_MS)
     expect(getAnimationTimeout(el, 500)).toBe(500)
@@ -102,11 +99,7 @@ describe('animations', () => {
     const el = document.createElement('div')
     let resolved = false
 
-    void waitForTransitionEnd(
-      el,
-      CONTENT_PANEL_TRANSITION_PROPERTIES,
-      5000
-    ).then(() => {
+    void waitForTransitionEnd(el, CONTENT_PANEL_TRANSITION_PROPERTIES, 5000).then(() => {
       resolved = true
     })
 
@@ -139,11 +132,7 @@ describe('animations', () => {
     const el = document.getElementById('panel') as HTMLElement
     let resolved = false
 
-    const promise = waitForTransitionEnd(
-      el,
-      ['transform', 'opacity'],
-      500
-    ).then(() => {
+    const promise = waitForTransitionEnd(el, ['transform', 'opacity'], 500).then(() => {
       resolved = true
     })
 
@@ -170,12 +159,7 @@ describe('animations', () => {
     const el = document.createElement('div')
     const controller = new AbortController()
 
-    const promise = waitForTransitionEnd(
-      el,
-      ['transform', 'opacity'],
-      5000,
-      controller.signal
-    )
+    const promise = waitForTransitionEnd(el, ['transform', 'opacity'], 5000, controller.signal)
     controller.abort()
     await promise
   })

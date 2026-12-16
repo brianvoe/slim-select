@@ -13,10 +13,7 @@ describe('Lifecycle', () => {
   test('transitions closed -> opening -> open', async () => {
     const afterOpen = vi.fn()
     const onOpenReady = vi.fn()
-    const lifecycle = new Lifecycle(
-      { afterOpen, onOpenReady },
-      { timeoutDelay: 200 }
-    )
+    const lifecycle = new Lifecycle({ afterOpen, onOpenReady }, { timeoutDelay: 200 })
 
     const openPromise = lifecycle.requestOpen()
     expect(lifecycle.state).toBe('opening')
@@ -59,16 +56,10 @@ describe('Lifecycle', () => {
     )
 
     const afterOpen = vi.fn()
-    const lifecycle = new Lifecycle(
-      { afterOpen },
-      { timeoutDelay: 100, waitForAnimation }
-    )
+    const lifecycle = new Lifecycle({ afterOpen }, { timeoutDelay: 100, waitForAnimation })
 
     const openPromise = lifecycle.requestOpen()
-    expect(waitForAnimation).toHaveBeenCalledWith(
-      'open',
-      expect.any(AbortSignal)
-    )
+    expect(waitForAnimation).toHaveBeenCalledWith('open', expect.any(AbortSignal))
 
     await vi.advanceTimersByTimeAsync(100)
     expect(afterOpen).not.toHaveBeenCalled()
@@ -82,19 +73,14 @@ describe('Lifecycle', () => {
 
   test('aborts in-flight animation wait on rapid toggle', async () => {
     const signals: AbortSignal[] = []
-    const waitForAnimation = vi.fn(
-      (_phase: 'open' | 'close', signal?: AbortSignal) => {
-        if (signal) {
-          signals.push(signal)
-        }
-        return new Promise<void>(() => {})
+    const waitForAnimation = vi.fn((_phase: 'open' | 'close', signal?: AbortSignal) => {
+      if (signal) {
+        signals.push(signal)
       }
-    )
+      return new Promise<void>(() => {})
+    })
 
-    const lifecycle = new Lifecycle(
-      {},
-      { timeoutDelay: 200, waitForAnimation }
-    )
+    const lifecycle = new Lifecycle({}, { timeoutDelay: 200, waitForAnimation })
 
     void lifecycle.requestOpen()
     expect(signals[0]?.aborted).toBe(false)

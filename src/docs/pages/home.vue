@@ -395,12 +395,8 @@ export default defineComponent({
     })
 
     this.themeExamples.forEach((theme) => {
-      const select = document.getElementById(
-        `home-theme-${theme.id}`
-      ) as HTMLSelectElement | null
-      const content = document.getElementById(
-        `home-theme-content-${theme.id}`
-      ) as HTMLElement | null
+      const select = document.getElementById(`home-theme-${theme.id}`) as HTMLSelectElement | null
+      const content = document.getElementById(`home-theme-content-${theme.id}`) as HTMLElement | null
       if (!select || !content) {
         return
       }
@@ -415,9 +411,7 @@ export default defineComponent({
         data: theme.options
       })
 
-      const modalSelect = document.getElementById(
-        `home-theme-modal-${theme.id}`
-      ) as HTMLSelectElement | null
+      const modalSelect = document.getElementById(`home-theme-modal-${theme.id}`) as HTMLSelectElement | null
       if (modalSelect) {
         add({
           select: modalSelect,
@@ -440,9 +434,7 @@ export default defineComponent({
     })
 
     // Showcase it being driven programmatically (respect reduced motion)
-    const reduced = window.matchMedia?.(
-      '(prefers-reduced-motion: reduce)'
-    ).matches
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     if (!reduced) {
       window.setTimeout(() => this.playDemo(), 1400)
     }
@@ -459,10 +451,7 @@ export default defineComponent({
   },
   methods: {
     headerHeight(): number {
-      return (
-        (document.querySelector('.app-header') as HTMLElement)?.offsetHeight ??
-        64
-      )
+      return (document.querySelector('.app-header') as HTMLElement)?.offsetHeight ?? 64
     },
     onScroll() {
       cancelAnimationFrame(this.scrollRafId)
@@ -487,11 +476,7 @@ export default defineComponent({
         return
       }
       window.scroll({
-        top:
-          el.getBoundingClientRect().top +
-          window.scrollY -
-          this.headerHeight() -
-          16,
+        top: el.getBoundingClientRect().top + window.scrollY - this.headerHeight() - 16,
         behavior: 'smooth'
       })
     },
@@ -499,9 +484,7 @@ export default defineComponent({
       this.activeModalThemeId = themeId
       document.body.classList.add(HOME_MODAL_OPEN_BODY_CLASS)
 
-      let style = document.getElementById(
-        HOME_MODAL_THEME_STYLE_ID
-      ) as HTMLStyleElement | null
+      let style = document.getElementById(HOME_MODAL_THEME_STYLE_ID) as HTMLStyleElement | null
       if (!style) {
         style = document.createElement('style')
         style.id = HOME_MODAL_THEME_STYLE_ID
@@ -586,9 +569,7 @@ ${themeVarsCssLines(vars)}
           <label class="hero-field hero-field--modal">
             <span class="hero-field-label-row">
               <span class="hero-field-label">Modal</span>
-              <span class="hero-field-badge" aria-label="New in version 4"
-                >New in v4</span
-              >
+              <span class="hero-field-badge" aria-label="New in version 4">New in v4</span>
             </span>
             <select ref="heroModal"></select>
           </label>
@@ -596,9 +577,7 @@ ${themeVarsCssLines(vars)}
 
         <div class="hero-actions">
           <div class="hero-cta">
-            <router-link class="hero-btn hero-btn-primary" to="/get-started"
-              >Get started</router-link
-            >
+            <router-link class="hero-btn hero-btn-primary" to="/get-started">Get started</router-link>
             <a
               class="hero-btn hero-btn-ghost"
               href="https://github.com/brianvoe/slim-select"
@@ -609,15 +588,9 @@ ${themeVarsCssLines(vars)}
             </a>
           </div>
 
-          <nav
-            class="hero-hints"
-            :class="{ 'is-scrolled': hasScrolled }"
-            aria-label="Explore the page"
-          >
+          <nav class="hero-hints" :class="{ 'is-scrolled': hasScrolled }" aria-label="Explore the page">
             <template v-for="(hint, index) in heroHints" :key="hint.id">
-              <span v-if="index > 0" class="hero-hint-sep" aria-hidden="true"
-                >·</span
-              >
+              <span v-if="index > 0" class="hero-hint-sep" aria-hidden="true">·</span>
               <button
                 type="button"
                 class="hero-hint"
@@ -639,11 +612,7 @@ ${themeVarsCssLines(vars)}
         @click="scrollToSection('home-stats')"
       >
         <span class="hero-scroll-hint-label">View More</span>
-        <svg
-          class="hero-scroll-hint-arrow"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-        >
+        <svg class="hero-scroll-hint-arrow" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M6 9l6 6 6-6" />
         </svg>
       </button>
@@ -660,44 +629,28 @@ ${themeVarsCssLines(vars)}
         <span class="section-eyebrow">Theming</span>
         <h2>Your brand, a few lines of CSS</h2>
         <p>
-          SlimSelect is styled entirely with CSS custom properties — no forked
-          stylesheets, no class overrides, no fighting specificity. Set
-          <code>--ss-*</code> variables on a wrapper and the dropdown matches
-          your design system.
+          SlimSelect is styled entirely with CSS custom properties — no forked stylesheets, no class overrides, no
+          fighting specificity. Set
+          <code>--ss-*</code> variables on a wrapper and the dropdown matches your design system.
         </p>
       </header>
 
       <div class="theme-grid">
-        <div
-          v-for="theme in themeExamples"
-          :key="theme.id"
-          :class="['theme-demo', theme.siteClass]"
-        >
+        <div v-for="theme in themeExamples" :key="theme.id" :class="['theme-demo', theme.siteClass]">
           <div class="theme-chrome">
             <h4 class="theme-title">{{ theme.title }}</h4>
             <p class="theme-tagline">{{ theme.tagline }}</p>
           </div>
           <div class="theme-body">
             <div class="theme-select-block">
-              <label class="theme-label" :for="`home-theme-${theme.id}`">{{
-                theme.label
-              }}</label>
-              <div
-                class="theme-select-field"
-                :id="`home-theme-field-${theme.id}`"
-                :style="theme.vars"
-              >
+              <label class="theme-label" :for="`home-theme-${theme.id}`">{{ theme.label }}</label>
+              <div class="theme-select-field" :id="`home-theme-field-${theme.id}`" :style="theme.vars">
                 <select :id="`home-theme-${theme.id}`"></select>
-                <div
-                  :id="`home-theme-content-${theme.id}`"
-                  class="theme-select-content"
-                ></div>
+                <div :id="`home-theme-content-${theme.id}`" class="theme-select-content"></div>
               </div>
             </div>
             <div class="theme-select-block theme-select-block--modal">
-              <label class="theme-label" :for="`home-theme-modal-${theme.id}`"
-                >Modal mode</label
-              >
+              <label class="theme-label" :for="`home-theme-modal-${theme.id}`">Modal mode</label>
               <div class="theme-modal-field" :style="theme.vars">
                 <select :id="`home-theme-modal-${theme.id}`"></select>
               </div>
@@ -716,17 +669,15 @@ ${themeVarsCssLines(vars)}
         <div class="theme-cta-text">
           <strong>Want to go deeper?</strong>
           <span>
-            Explore 8 themed mini-sites, copy ready-to-use CSS variables, and
-            tweak every token live in the Style docs.
+            Explore 8 themed mini-sites, copy ready-to-use CSS variables, and tweak every token live in the Style docs.
           </span>
         </div>
         <span class="theme-cta-action">View the full showcase →</span>
       </router-link>
 
       <p class="themes-foot">
-        Same component, same markup — neon, brutal, playful, or anything in
-        between. If your site has CSS variables, SlimSelect already speaks your
-        language.
+        Same component, same markup — neon, brutal, playful, or anything in between. If your site has CSS variables,
+        SlimSelect already speaks your language.
       </p>
     </section>
 
@@ -735,9 +686,7 @@ ${themeVarsCssLines(vars)}
       <header class="section-head">
         <span class="section-eyebrow">Features</span>
         <h2>Everything the native select forgot</h2>
-        <p>
-          Live, interactive demos — drop any of them straight into your app.
-        </p>
+        <p>Live, interactive demos — drop any of them straight into your app.</p>
       </header>
 
       <!-- Modal — full width, click to try -->
@@ -748,13 +697,10 @@ ${themeVarsCssLines(vars)}
             <span class="feature-badge">Click it</span>
           </div>
           <p class="feature-copy">
-            Open SlimSelect as a centered, focus-trapped dialog with a backdrop
-            — perfect for mobile and dense forms. Give the field a click to see
-            it in action.
+            Open SlimSelect as a centered, focus-trapped dialog with a backdrop — perfect for mobile and dense forms.
+            Give the field a click to see it in action.
           </p>
-          <router-link class="feature-link" to="/settings#modal"
-            >Modal docs →</router-link
-          >
+          <router-link class="feature-link" to="/settings#modal">Modal docs →</router-link>
         </div>
         <div class="feature-modal-demo">
           <span class="feature-modal-hint">Click to open in a modal ↗</span>
@@ -770,15 +716,12 @@ ${themeVarsCssLines(vars)}
             <span class="feature-badge">Rich UI</span>
           </div>
           <p class="feature-copy">
-            Render any markup inside options — flags, avatars, icons. Ideal for
-            country pickers.
+            Render any markup inside options — flags, avatars, icons. Ideal for country pickers.
           </p>
           <div class="feature-demo">
             <select ref="countrySelect" class="country-ss"></select>
           </div>
-          <router-link class="feature-link" to="/settings#html"
-            >HTML docs →</router-link
-          >
+          <router-link class="feature-link" to="/settings#html">HTML docs →</router-link>
         </article>
 
         <article class="feature-card">
@@ -786,16 +729,11 @@ ${themeVarsCssLines(vars)}
             <h3>Search</h3>
             <span class="feature-badge">Fast</span>
           </div>
-          <p class="feature-copy">
-            Filter big catalogs instantly with highlighting. Try searching this
-            product list.
-          </p>
+          <p class="feature-copy">Filter big catalogs instantly with highlighting. Try searching this product list.</p>
           <div class="feature-demo">
             <select ref="productSelect" class="product-ss"></select>
           </div>
-          <router-link class="feature-link" to="/events#search"
-            >Search docs →</router-link
-          >
+          <router-link class="feature-link" to="/events#search">Search docs →</router-link>
         </article>
       </div>
 
@@ -806,9 +744,8 @@ ${themeVarsCssLines(vars)}
           <span class="feature-badge">Vanilla · Vue · React</span>
         </div>
         <p class="feature-copy">
-          First-class wrappers with <code>v-model</code> /
-          <code>value</code> binding and stable sync that skips redundant
-          updates.
+          First-class wrappers with <code>v-model</code> / <code>value</code> binding and stable sync that skips
+          redundant updates.
         </p>
         <div class="frameworks-grid">
           <div class="framework">
@@ -817,29 +754,15 @@ ${themeVarsCssLines(vars)}
             <span class="framework-note">Zero dependencies</span>
           </div>
           <router-link class="framework framework--link" to="/vue">
-            <svg
-              class="framework-logo"
-              viewBox="0 0 128 128"
-              aria-hidden="true"
-            >
-              <path
-                fill="#42b883"
-                d="M78.8,10L64,35.4L49.2,10H0l64,110l64-110C128,10,78.8,10,78.8,10z"
-              />
-              <path
-                fill="#35495e"
-                d="M78.8,10L64,35.4L49.2,10H25.6L64,76l38.4-66H78.8z"
-              />
+            <svg class="framework-logo" viewBox="0 0 128 128" aria-hidden="true">
+              <path fill="#42b883" d="M78.8,10L64,35.4L49.2,10H0l64,110l64-110C128,10,78.8,10,78.8,10z" />
+              <path fill="#35495e" d="M78.8,10L64,35.4L49.2,10H25.6L64,76l38.4-66H78.8z" />
             </svg>
             <span class="framework-name">Vue</span>
             <span class="framework-note">Vue docs →</span>
           </router-link>
           <router-link class="framework framework--link" to="/react">
-            <svg
-              class="framework-logo"
-              viewBox="-11.5 -10.23174 23 20.46348"
-              aria-hidden="true"
-            >
+            <svg class="framework-logo" viewBox="-11.5 -10.23174 23 20.46348" aria-hidden="true">
               <circle cx="0" cy="0" r="2.05" fill="#61dafb" />
               <g stroke="#61dafb" stroke-width="1" fill="none">
                 <ellipse rx="11" ry="4.2" />
@@ -859,10 +782,9 @@ ${themeVarsCssLines(vars)}
       <div class="support-heart">♥</div>
       <h2>SlimSelect is free — help keep it alive</h2>
       <p>
-        SlimSelect is built and maintained by a single developer, in spare time,
-        for everyone to use. If it has saved you time or shipped in your
-        product, your support directly funds bug fixes, documentation, and the
-        new features that keep it getting better.
+        SlimSelect is built and maintained by a single developer, in spare time, for everyone to use. If it has saved
+        you time or shipped in your product, your support directly funds bug fixes, documentation, and the new features
+        that keep it getting better.
       </p>
       <div class="support-actions">
         <a
@@ -882,10 +804,7 @@ ${themeVarsCssLines(vars)}
           ☕ Buy me a coffee
         </a>
       </div>
-      <p class="support-thanks">
-        Every contribution, big or small, genuinely means the world. Thank you.
-        🙏
-      </p>
+      <p class="support-thanks">Every contribution, big or small, genuinely means the world. Thank you. 🙏</p>
     </section>
   </div>
 </template>
@@ -1180,9 +1099,7 @@ ${themeVarsCssLines(vars)}
       padding: var(--spacing-half);
     }
 
-    @supports not (
-      (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
-    ) {
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
       background: rgba(30, 41, 59, 0.88);
     }
   }
@@ -1666,13 +1583,7 @@ ${themeVarsCssLines(vars)}
   }
 
   .theme-rainbow {
-    background: linear-gradient(
-      135deg,
-      #ff9a9e 0%,
-      #fecfef 35%,
-      #a8edea 70%,
-      #fed6e3 100%
-    );
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 35%, #a8edea 70%, #fed6e3 100%);
     color: #4a1942;
     font-family: 'Montserrat', sans-serif;
 
@@ -1695,12 +1606,7 @@ ${themeVarsCssLines(vars)}
     text-decoration: none;
     color: var(--ink);
     background:
-      linear-gradient(
-        135deg,
-        rgba(88, 151, 251, 0.12) 0%,
-        rgba(99, 102, 241, 0.08) 100%
-      ),
-      var(--surface-raised);
+      linear-gradient(135deg, rgba(88, 151, 251, 0.12) 0%, rgba(99, 102, 241, 0.08) 100%), var(--surface-raised);
     border: 1px solid var(--surface-border);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
     transition:
@@ -1868,13 +1774,7 @@ ${themeVarsCssLines(vars)}
     border-radius: var(--border-radius);
     text-align: center;
     color: var(--on-dark);
-    background:
-      radial-gradient(
-        ellipse 70% 100% at 50% 0%,
-        rgba(88, 151, 251, 0.25),
-        transparent 70%
-      ),
-      var(--chrome);
+    background: radial-gradient(ellipse 70% 100% at 50% 0%, rgba(88, 151, 251, 0.25), transparent 70%), var(--chrome);
     border: 1px solid var(--chrome-border);
   }
 

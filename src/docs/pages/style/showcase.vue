@@ -32,11 +32,7 @@ export interface ShowcaseTheme {
   css: string
 }
 
-function showcaseMultiOptions(
-  label: string,
-  id: string,
-  count = 48
-): { text: string; value: string }[] {
+function showcaseMultiOptions(label: string, id: string, count = 48): { text: string; value: string }[] {
   return Array.from({ length: count }, (_, index) => ({
     text: `${label} ${index + 1}`,
     value: `${id}-multi-${index + 1}`
@@ -76,11 +72,7 @@ const SHOWCASE_VAR_SECTIONS: { label: string; keys: string[] }[] = [
   },
   {
     label: 'Misc',
-    keys: [
-      '--ss-animation-timing',
-      '--ss-border-radius',
-      '--ss-modal-z-index'
-    ]
+    keys: ['--ss-animation-timing', '--ss-border-radius', '--ss-modal-z-index']
   }
 ]
 
@@ -123,9 +115,7 @@ function showcaseVarsLines(vars: ShowcaseVariables): string[] {
   const lines: string[] = []
 
   for (const section of SHOWCASE_VAR_SECTIONS) {
-    const sectionLines = section.keys
-      .filter((key) => key in map)
-      .map((key) => `  ${key}: ${map[key]};`)
+    const sectionLines = section.keys.filter((key) => key in map).map((key) => `  ${key}: ${map[key]};`)
 
     if (sectionLines.length > 0) {
       lines.push(`  /* ${section.label} */`, ...sectionLines)
@@ -379,12 +369,8 @@ export default defineComponent({
     }
 
     this.themes.forEach((theme) => {
-      const single = root.querySelector(
-        `#showcase-${theme.id}`
-      ) as HTMLSelectElement | null
-      const multi = root.querySelector(
-        `#showcase-${theme.id}-multi`
-      ) as HTMLSelectElement | null
+      const single = root.querySelector(`#showcase-${theme.id}`) as HTMLSelectElement | null
+      const multi = root.querySelector(`#showcase-${theme.id}-multi`) as HTMLSelectElement | null
 
       const baseSettings = {
         modal: 'off' as const,
@@ -449,9 +435,7 @@ export default defineComponent({
       this.activeModalThemeId = theme.id
       document.body.classList.add(MODAL_OPEN_BODY_CLASS)
 
-      let style = document.getElementById(
-        MODAL_THEME_STYLE_ID
-      ) as HTMLStyleElement | null
+      let style = document.getElementById(MODAL_THEME_STYLE_ID) as HTMLStyleElement | null
       if (!style) {
         style = document.createElement('style')
         style.id = MODAL_THEME_STYLE_ID
@@ -471,10 +455,7 @@ ${varsBlock}
       document.body.classList.remove(MODAL_OPEN_BODY_CLASS)
       document.getElementById(MODAL_THEME_STYLE_ID)?.remove()
     },
-    getOrCreateModalInstance(
-      theme: ShowcaseTheme,
-      type: ModalSelectType
-    ): SlimSelect {
+    getOrCreateModalInstance(theme: ShowcaseTheme, type: ModalSelectType): SlimSelect {
       const key = this.modalInstanceKey(theme.id, type)
       const existing = this.modalInstances[key]
       if (existing) {
@@ -482,10 +463,7 @@ ${varsBlock}
       }
 
       const root = document.getElementById('showcase')
-      const selectId =
-        type === 'single'
-          ? `showcase-${theme.id}-modal-single`
-          : `showcase-${theme.id}-modal-multi`
+      const selectId = type === 'single' ? `showcase-${theme.id}-modal-single` : `showcase-${theme.id}-modal-multi`
       const select = root?.querySelector(`#${selectId}`) as HTMLSelectElement
 
       const instance = new SlimSelect({
@@ -509,9 +487,7 @@ ${varsBlock}
       return instance
     },
     destroyModalInstances() {
-      Object.values(this.modalInstances).forEach((instance) =>
-        instance.destroy()
-      )
+      Object.values(this.modalInstances).forEach((instance) => instance.destroy())
       this.modalInstances = {}
     }
   }
@@ -772,13 +748,7 @@ ${varsBlock}
   }
 
   .theme-rainbow {
-    background: linear-gradient(
-      135deg,
-      #ff9a9e 0%,
-      #fecfef 35%,
-      #a8edea 70%,
-      #fed6e3 100%
-    );
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 35%, #a8edea 70%, #fed6e3 100%);
     color: #4a1942;
     font-family: 'Montserrat', sans-serif;
 
@@ -868,10 +838,9 @@ ${varsBlock}
     <h2 class="header">showcase</h2>
     <p class="intro">
       Each example is a mini site styled with SlimSelect
-      <strong>css variables</strong> only — no overrides on classes necessary.
-      Click a select to try it, or <strong>try modal</strong> beside each label
-      to open that field in modal mode. Use <strong>Show CSS</strong> to copy a
-      theme's variables for your own project.
+      <strong>css variables</strong> only — no overrides on classes necessary. Click a select to try it, or
+      <strong>try modal</strong> beside each label to open that field in modal mode. Use <strong>Show CSS</strong> to
+      copy a theme's variables for your own project.
     </p>
 
     <div class="showcase-grid">
@@ -886,28 +855,14 @@ ${varsBlock}
             <h3 class="site-title">{{ theme.title }}</h3>
             <p class="site-tagline">{{ theme.tagline }}</p>
           </div>
-          <button
-            type="button"
-            class="show-css-btn"
-            @click="openCssModal(theme.id)"
-          >
-            Show CSS
-          </button>
+          <button type="button" class="show-css-btn" @click="openCssModal(theme.id)">Show CSS</button>
         </div>
 
         <div class="site-body">
           <div class="showcase-select">
             <div class="showcase-label-row">
-              <label :for="`showcase-${theme.id}`">{{
-                theme.singleLabel
-              }}</label>
-              <button
-                type="button"
-                class="try-modal-link"
-                @click="tryModal(theme, 'single')"
-              >
-                try modal
-              </button>
+              <label :for="`showcase-${theme.id}`">{{ theme.singleLabel }}</label>
+              <button type="button" class="try-modal-link" @click="tryModal(theme, 'single')">try modal</button>
             </div>
             <div class="showcase-select-field">
               <select :id="`showcase-${theme.id}`"></select>
@@ -921,16 +876,8 @@ ${varsBlock}
           </div>
           <div class="showcase-select">
             <div class="showcase-label-row">
-              <label :for="`showcase-${theme.id}-multi`">{{
-                theme.multiLabel
-              }}</label>
-              <button
-                type="button"
-                class="try-modal-link"
-                @click="tryModal(theme, 'multi')"
-              >
-                try modal
-              </button>
+              <label :for="`showcase-${theme.id}-multi`">{{ theme.multiLabel }}</label>
+              <button type="button" class="try-modal-link" @click="tryModal(theme, 'multi')">try modal</button>
             </div>
             <div class="showcase-select-field">
               <select :id="`showcase-${theme.id}-multi`" multiple></select>
@@ -952,9 +899,7 @@ ${varsBlock}
       :title="cssModalTheme ? `${cssModalTheme.title} CSS` : ''"
       @close="closeCssModal"
     >
-      <HighlightStyle v-if="cssModalTheme" language="css">{{
-        cssModalTheme.css
-      }}</HighlightStyle>
+      <HighlightStyle v-if="cssModalTheme" language="css">{{ cssModalTheme.css }}</HighlightStyle>
     </DocsModal>
   </div>
 </template>

@@ -47,11 +47,7 @@ export default defineComponent({
         beforeClose: (info: CloseInfo) => {
           this.lastCloseInfo = info
 
-          if (
-            this.keepOpenOnReclick &&
-            info.source === 'select' &&
-            !info.selectionChanged
-          ) {
+          if (this.keepOpenOnReclick && info.source === 'select' && !info.selectionChanged) {
             this.closeResult = 'Close blocked — re-clicked the already selected option'
             this.setState('single', 'beforeClose (blocked)')
             return false
@@ -137,18 +133,22 @@ export default defineComponent({
       it. By default, re-clicking an already selected option in a single select closes the dropdown. Return
       <code>false</code> from <code>beforeClose</code> to keep the list open instead.
     </p>
-    <p>
-      <code>CloseInfo</code> fields:
-    </p>
+    <p><code>CloseInfo</code> fields:</p>
     <ul>
-      <li><code>source</code> — why the close was requested (<code>select</code>, <code>deselect</code>,
+      <li>
+        <code>source</code> — why the close was requested (<code>select</code>, <code>deselect</code>,
         <code>outside</code>, <code>toggle</code>, <code>escape</code>, <code>tab</code>, <code>modal</code>, or
-        <code>api</code>)</li>
-      <li><code>selectionChanged</code> — <code>true</code> when this action changes the selection (e.g. picking a new
-        value or toggling off in multi-select). <code>false</code> for a single-select re-click on the current value.</li>
-      <li><code>option</code> — the clicked option when <code>source</code> is <code>select</code>; omitted for other
-        sources. In multi-select this is the click target, not the full selected list — use
-        <code>beforeChange</code> / <code>afterChange</code> for the full selection.</li>
+        <code>api</code>)
+      </li>
+      <li>
+        <code>selectionChanged</code> — <code>true</code> when this action changes the selection (e.g. picking a new
+        value or toggling off in multi-select). <code>false</code> for a single-select re-click on the current value.
+      </li>
+      <li>
+        <code>option</code> — the clicked option when <code>source</code> is <code>select</code>; omitted for other
+        sources. In multi-select this is the click target, not the full selected list — use <code>beforeChange</code> /
+        <code>afterChange</code> for the full selection.
+      </li>
     </ul>
 
     <div class="alert info">
@@ -169,12 +169,8 @@ export default defineComponent({
           <option value="value2" selected>Value 2</option>
           <option value="value3">Value 3</option>
         </select>
-        <div v-if="closeResult" class="before-close-result">
-          <strong>Result:</strong> {{ closeResult }}
-        </div>
-        <div class="before-close-result muted">
-          <strong>Last beforeClose context:</strong> {{ closeInfoSummary }}
-        </div>
+        <div v-if="closeResult" class="before-close-result"><strong>Result:</strong> {{ closeResult }}</div>
+        <div class="before-close-result muted"><strong>Last beforeClose context:</strong> {{ closeInfoSummary }}</div>
       </div>
       <div>
         <div>State: {{ multipleState || '—' }}</div>

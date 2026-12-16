@@ -12,13 +12,7 @@
  * Update `data` with a new array reference when options change (standard React
  * immutable data). In-place array mutation without a re-render will not sync.
  */
-import React, {
-  useEffect,
-  useRef,
-  useState,
-  forwardRef,
-  useImperativeHandle
-} from 'react'
+import React, { useEffect, useRef, useState, forwardRef, useImperativeHandle } from 'react'
 import SlimSelectCore from '../index'
 import type { Config, Option, Optgroup } from '../index'
 import { dataStructureEqual, selectedIdsEqual } from '../helpers'
@@ -38,17 +32,12 @@ export interface SlimSelectRef {
 }
 
 const SlimSelect = forwardRef<SlimSelectRef, SlimSelectProps>(
-  (
-    { data, settings, events, cssClasses, value, onChange, multiple },
-    ref
-  ) => {
+  ({ data, settings, events, cssClasses, value, onChange, multiple }, ref) => {
     const selectRef = useRef<HTMLSelectElement>(null)
     const slimSelectRef = useRef<SlimSelectCore | null>(null)
     const isInitialMount = useRef(true)
     const currentValueRef = useRef<string | string[] | undefined>(value)
-    const lastAppliedDataRef = useRef<
-      (Partial<Option> | Partial<Optgroup>)[] | null
-    >(null)
+    const lastAppliedDataRef = useRef<(Partial<Option> | Partial<Optgroup>)[] | null>(null)
 
     // Refs keep callbacks/props fresh without re-initializing SlimSelect
     const onChangeRef = useRef(onChange)
@@ -82,9 +71,7 @@ const SlimSelect = forwardRef<SlimSelectRef, SlimSelectProps>(
       [slimReady]
     )
 
-    const getCleanValue = (
-      val: string | string[] | undefined
-    ): string | string[] => {
+    const getCleanValue = (val: string | string[] | undefined): string | string[] => {
       const multi = multipleRef.current
 
       if (typeof val === 'string') {
@@ -98,10 +85,7 @@ const SlimSelect = forwardRef<SlimSelectRef, SlimSelectProps>(
       return multi ? [] : ''
     }
 
-    const syncValueToSlimSelect = (
-      val: string | string[] | undefined,
-      runAfterChange: boolean = false
-    ) => {
+    const syncValueToSlimSelect = (val: string | string[] | undefined, runAfterChange: boolean = false) => {
       if (!slimSelectRef.current) {
         return
       }
@@ -117,8 +101,7 @@ const SlimSelect = forwardRef<SlimSelectRef, SlimSelectProps>(
       ) as Option[]
 
       const valueExists = Array.isArray(cleanValue)
-        ? cleanValue.length > 0 &&
-          cleanValue.every((val) => options.some((opt) => opt.value === val))
+        ? cleanValue.length > 0 && cleanValue.every((val) => options.some((opt) => opt.value === val))
         : cleanValue !== '' && options.some((opt) => opt.value === cleanValue)
 
       if (!valueExists) {
@@ -131,9 +114,7 @@ const SlimSelect = forwardRef<SlimSelectRef, SlimSelectProps>(
               text: '',
               placeholder: true
             }
-            slimSelectRef.current.setData(
-              [placeholderOption].concat(currentData)
-            )
+            slimSelectRef.current.setData([placeholderOption].concat(currentData))
           }
         }
       }
@@ -147,9 +128,7 @@ const SlimSelect = forwardRef<SlimSelectRef, SlimSelectProps>(
       }
 
       const multi = multipleRef.current
-      const newValue = multi
-        ? slimSelectRef.current.getSelected()
-        : (newVal[0]?.value ?? '')
+      const newValue = multi ? slimSelectRef.current.getSelected() : (newVal[0]?.value ?? '')
 
       const slimData = slimSelectRef.current.getData()
       const options = slimData.flatMap((item: Option | Optgroup) =>
@@ -161,16 +140,11 @@ const SlimSelect = forwardRef<SlimSelectRef, SlimSelectProps>(
         currentValue === undefined
           ? false
           : Array.isArray(currentValue)
-            ? currentValue.length > 0 &&
-              currentValue.every((val) =>
-                options.some((opt) => opt.value === val)
-              )
-            : currentValue !== '' &&
-              options.some((opt) => opt.value === currentValue)
+            ? currentValue.length > 0 && currentValue.every((val) => options.some((opt) => opt.value === val))
+            : currentValue !== '' && options.some((opt) => opt.value === currentValue)
 
       const newValueIsValid = Array.isArray(newValue)
-        ? newValue.length > 0 &&
-          newValue.every((val) => options.some((opt) => opt.value === val))
+        ? newValue.length > 0 && newValue.every((val) => options.some((opt) => opt.value === val))
         : newValue !== '' && options.some((opt) => opt.value === newValue)
 
       const valueChanged =
@@ -178,11 +152,7 @@ const SlimSelect = forwardRef<SlimSelectRef, SlimSelectProps>(
           ? !selectedIdsEqual(newValue, currentValue, slimSelectRef.current.settings.keepOrder)
           : currentValue !== newValue
 
-      if (
-        onChangeRef.current &&
-        valueChanged &&
-        (currentValueExists || newValueIsValid)
-      ) {
+      if (onChangeRef.current && valueChanged && (currentValueExists || newValueIsValid)) {
         onChangeRef.current(newValue)
         currentValueRef.current = newValue
       }
@@ -251,10 +221,7 @@ const SlimSelect = forwardRef<SlimSelectRef, SlimSelectProps>(
         return
       }
 
-      if (
-        lastAppliedDataRef.current !== null &&
-        dataStructureEqual(lastAppliedDataRef.current, data)
-      ) {
+      if (lastAppliedDataRef.current !== null && dataStructureEqual(lastAppliedDataRef.current, data)) {
         return
       }
 

@@ -68,12 +68,7 @@ export default defineComponent({
 <template>
   <div class="complex-field">
     <h4>{{ label }}</h4>
-    <SlimSelect
-      v-model="value"
-      multiple
-      :data="selectData"
-      :events="{ afterChange: () => handleChange() }"
-    />
+    <SlimSelect v-model="value" multiple :data="selectData" :events="{ afterChange: () => handleChange() }" />
     <div style="margin-top: 8px"><strong>Selected:</strong> {{ value.join(', ') || 'None' }}</div>
   </div>
 </template>

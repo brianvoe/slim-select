@@ -27,9 +27,7 @@ export interface SyncEvents {
     searchValue: string,
     selected: Option[],
     catalog?: (Option | Optgroup)[]
-  ) =>
-    | Promise<(Partial<Option> | Partial<Optgroup>)[]>
-    | (Partial<Option> | Partial<Optgroup>)[]
+  ) => Promise<(Partial<Option> | Partial<Optgroup>)[]> | (Partial<Option> | Partial<Optgroup>)[]
 }
 
 /**
@@ -65,10 +63,7 @@ export interface SyncDeps {
 }
 
 /** Skip structure sync when incoming data matches what's already in the store. */
-export function shouldSkipStructureUpdate(
-  store: Store,
-  data: (Partial<Option> | Partial<Optgroup>)[]
-): boolean {
+export function shouldSkipStructureUpdate(store: Store, data: (Partial<Option> | Partial<Optgroup>)[]): boolean {
   return dataStructureEqual(store.getData(false), data)
 }
 
@@ -76,10 +71,7 @@ export function shouldSkipStructureUpdate(
  * Resolve setSelected() arguments to option ids.
  * Accepts either ids or values for backward compatibility.
  */
-export function resolveSelectedIds(
-  store: Store,
-  values: string | string[]
-): string[] {
+export function resolveSelectedIds(store: Store, values: string | string[]): string[] {
   const valueList = Array.isArray(values) ? values : [values]
   const options = store.getDataOptions(false)
   const ids: string[] = []
@@ -163,9 +155,7 @@ export default class SyncCoordinator {
     const hasAddOption = changes.some((c) => c.type === 'addOption')
 
     if (hasStructure || hasAddOption) {
-      const structureChanges = changes.filter(
-        (c) => c.type === 'structure' || c.type === 'addOption'
-      )
+      const structureChanges = changes.filter((c) => c.type === 'structure' || c.type === 'addOption')
       const lastStructure = structureChanges[structureChanges.length - 1]
 
       if (lastStructure?.type === 'structure') {
@@ -186,19 +176,10 @@ export default class SyncCoordinator {
   private applyChange(change: SyncChange): void {
     switch (change.type) {
       case 'structure':
-        this.applyStructure(
-          change.data,
-          change.source,
-          change.preserveSelection,
-          change.isSearchResult
-        )
+        this.applyStructure(change.data, change.source, change.preserveSelection, change.isSearchResult)
         break
       case 'selection':
-        this.applySelection(
-          change.values,
-          change.source,
-          change.runAfterChange !== false
-        )
+        this.applySelection(change.values, change.source, change.runAfterChange !== false)
         break
       case 'addOption':
         this.applyAddOption(change.option)
@@ -277,10 +258,7 @@ export default class SyncCoordinator {
       // Empty selection with no matching native options: prefer catalog placeholder
       const placeholder = store
         .getCatalogData()
-        .find(
-          (item): item is Option =>
-            item instanceof Option && item.placeholder === true
-        )
+        .find((item): item is Option => item instanceof Option && item.placeholder === true)
       if (placeholder) {
         select.updateOptions([new Option({ ...placeholder, selected: true })])
         return
@@ -296,11 +274,7 @@ export default class SyncCoordinator {
    * Avoids select.updateOptions() (innerHTML rebuild) for selection-only changes
    * when the options already exist on the native select.
    */
-  private applySelection(
-    values: string | string[],
-    source: ChangeSource,
-    runAfterChange: boolean
-  ): void {
+  private applySelection(values: string | string[], source: ChangeSource, runAfterChange: boolean): void {
     const { store, select, render, events } = this.deps
 
     const selected = store.getSelected()
@@ -334,11 +308,7 @@ export default class SyncCoordinator {
       render.renderOptions(store.getData(false))
     }
 
-    if (
-      runAfterChange &&
-      events.afterChange &&
-      !selectedIdsEqual(selected, store.getSelected(), store.keepOrder)
-    ) {
+    if (runAfterChange && events.afterChange && !selectedIdsEqual(selected, store.getSelected(), store.keepOrder)) {
       events.afterChange(store.getSelectedOptions())
     }
   }
@@ -355,9 +325,7 @@ export default class SyncCoordinator {
     const optionExists = (data: (Option | Optgroup)[]): boolean => {
       for (const item of data) {
         if (item instanceof Optgroup) {
-          if (
-            item.options.some((opt) => (opt.value ?? opt.text) === optionValue)
-          ) {
+          if (item.options.some((opt) => (opt.value ?? opt.text) === optionValue)) {
             return true
           }
           continue

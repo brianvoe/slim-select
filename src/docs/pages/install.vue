@@ -312,12 +312,7 @@ export default defineComponent({
 
       <div class="cdn-providers">
         <div v-for="(provider, key) in cdnProviders" :key="key" class="cdn-provider-col">
-          <button
-            type="button"
-            class="cdn-provider"
-            :class="{ active: activeCdn === key }"
-            @click="setActiveCdn(key)"
-          >
+          <button type="button" class="cdn-provider" :class="{ active: activeCdn === key }" @click="setActiveCdn(key)">
             <h3 class="cdn-provider-name">{{ provider.name }}</h3>
             <p class="cdn-provider-description">{{ provider.description }}</p>
           </button>
@@ -330,8 +325,7 @@ export default defineComponent({
       <div class="cdn-example-header">
         <h3>Quick Start</h3>
         <p>
-          Example using <strong>{{ activeProvider.name }}</strong
-          >.
+          Example using <strong>{{ activeProvider.name }}</strong>.
           <span v-if="activeProvider.note">{{ activeProvider.note }}</span>
         </p>
       </div>
@@ -378,8 +372,7 @@ export default defineComponent({
       <p>Download the latest minified umd version of slim select</p>
       <p>
         Files are served from
-        <a target="_blank" href="https://www.jsdelivr.com/package/npm/slim-select" rel="noopener noreferrer"
-          >jsDelivr</a
+        <a target="_blank" href="https://www.jsdelivr.com/package/npm/slim-select" rel="noopener noreferrer">jsDelivr</a
         >. Browse the package for other builds and versions.
       </p>
       <div class="rows download-btns">

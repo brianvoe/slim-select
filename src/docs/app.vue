@@ -81,8 +81,7 @@ export default defineComponent({
       <AdSlot ad-slot="1270131515" />
     </div>
     <footer class="app-footer">
-      © {{ year }}
-      <a href="http://webiswhatido.com" target="_blank">Brian Voelker</a>.
+      © {{ year }} <a href="http://webiswhatido.com" target="_blank">Brian Voelker</a>.
       <br />
       Slim Select is under the MIT license.
       <br />

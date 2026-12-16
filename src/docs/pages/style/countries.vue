@@ -194,8 +194,7 @@ export default defineComponent({
           select: '#selectElement',
           data: countries
         })
-        </pre
-      >
+        </pre>
     </HighlightStyle>
   </div>
 </template>

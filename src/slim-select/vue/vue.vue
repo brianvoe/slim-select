@@ -16,13 +16,7 @@
  * unchanged) keeps it inside nodes Vue owns. Attributes still go to the select.
  */
 import { defineComponent, PropType, toRaw } from 'vue'
-import SlimSelect, {
-  Config,
-  Events,
-  Option,
-  Optgroup,
-  Settings
-} from '../index'
+import SlimSelect, { Config, Events, Option, Optgroup, Settings } from '../index'
 import { dataStructureEqual, selectedIdsEqual } from '../helpers'
 import { deepToRaw } from './helpers'
 
@@ -32,9 +26,7 @@ export default defineComponent({
   props: {
     // v-model: string for single, string[] for multiple, undefined = uncontrolled
     modelValue: {
-      type: [String, Array, undefined] as PropType<
-        string | string[] | undefined
-      >
+      type: [String, Array, undefined] as PropType<string | string[] | undefined>
     },
     multiple: {
       type: Boolean,
@@ -110,10 +102,7 @@ export default defineComponent({
         if (!this.slim) {
           return
         }
-        if (
-          this.lastAppliedData !== null &&
-          dataStructureEqual(this.lastAppliedData, toRaw(newData))
-        ) {
+        if (this.lastAppliedData !== null && dataStructureEqual(this.lastAppliedData, toRaw(newData))) {
           return
         }
         this.slim.setData(newData)
@@ -146,31 +135,21 @@ export default defineComponent({
      * Guards against emitting when v-model holds invalid values (not in options):
      * we keep the parent's invalid value unless the user picks a real option.
      */
-    handleAfterChange(
-      newVal: Option[],
-      ogAfterChange?: (newVal: Option[]) => void
-    ): void {
+    handleAfterChange(newVal: Option[], ogAfterChange?: (newVal: Option[]) => void): void {
       if (!this.slim) {
         return
       }
 
-      const value = this.multiple
-        ? this.slim.getSelected()
-        : newVal.length > 0
-          ? newVal[0].value
-          : ''
+      const value = this.multiple ? this.slim.getSelected() : newVal.length > 0 ? newVal[0].value : ''
 
       const currentValue = this.getCleanValue(this.$props.modelValue)
       const options = this.slim.store.getDataOptions(false)
       const currentValueExists = Array.isArray(currentValue)
-        ? currentValue.length > 0 &&
-          currentValue.every((val) => options.some((opt) => opt.value === val))
-        : currentValue !== '' &&
-          options.some((opt) => opt.value === currentValue)
+        ? currentValue.length > 0 && currentValue.every((val) => options.some((opt) => opt.value === val))
+        : currentValue !== '' && options.some((opt) => opt.value === currentValue)
 
       const newValueIsValid = Array.isArray(value)
-        ? value.length > 0 &&
-          value.every((val) => options.some((opt) => opt.value === val))
+        ? value.length > 0 && value.every((val) => options.some((opt) => opt.value === val))
         : value !== '' && options.some((opt) => opt.value === value)
 
       const valueChanged =
@@ -229,8 +208,7 @@ export default defineComponent({
       ) as Option[]
 
       const valueExists = Array.isArray(cleanValue)
-        ? cleanValue.length > 0 &&
-          cleanValue.every((val) => options.some((opt) => opt.value === val))
+        ? cleanValue.length > 0 && cleanValue.every((val) => options.some((opt) => opt.value === val))
         : cleanValue !== '' && options.some((opt) => opt.value === cleanValue)
 
       if (!valueExists) {

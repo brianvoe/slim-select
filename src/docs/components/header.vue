@@ -488,12 +488,7 @@ export default defineComponent({
       </nav>
 
       <div class="actions">
-        <a
-          class="social social--github"
-          href="https://github.com/brianvoe/slim-select"
-          target="_blank"
-          rel="noopener"
-        >
+        <a class="social social--github" href="https://github.com/brianvoe/slim-select" target="_blank" rel="noopener">
           <img src="../assets/images/github.png" alt="GitHub" />
         </a>
         <a class="social" href="https://www.npmjs.com/package/slim-select" target="_blank" rel="noopener">

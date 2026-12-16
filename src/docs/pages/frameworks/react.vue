@@ -53,28 +53,22 @@ export default defineComponent({
             'div',
             null,
             h('div', null, h('strong', null, 'Value: '), singleValue),
-            h(
-              SlimSelectReact,
-              {
-                value: singleValue,
-                onChange: (val: any) => setSingleValue(val as string),
-                data: basicOptions
-              }
-            )
+            h(SlimSelectReact, {
+              value: singleValue,
+              onChange: (val: any) => setSingleValue(val as string),
+              data: basicOptions
+            })
           ),
           h(
             'div',
             null,
             h('div', null, h('strong', null, 'Value: '), JSON.stringify(multipleValue)),
-            h(
-              SlimSelectReact,
-              {
-                value: multipleValue,
-                onChange: (val: any) => setMultipleValue(val as string[]),
-                multiple: true,
-                data: basicOptions
-              }
-            )
+            h(SlimSelectReact, {
+              value: multipleValue,
+              onChange: (val: any) => setMultipleValue(val as string[]),
+              multiple: true,
+              data: basicOptions
+            })
           )
         )
       }
@@ -89,21 +83,15 @@ export default defineComponent({
         return h(
           'div',
           { className: 'row' },
-          h(
-            SlimSelectReact,
-            {
-              settings: { showSearch: false },
-              data: basicOptions
-            }
-          ),
-          h(
-            SlimSelectReact,
-            {
-              settings: { showSearch: false },
-              multiple: true,
-              data: basicOptions
-            }
-          )
+          h(SlimSelectReact, {
+            settings: { showSearch: false },
+            data: basicOptions
+          }),
+          h(SlimSelectReact, {
+            settings: { showSearch: false },
+            multiple: true,
+            data: basicOptions
+          })
         )
       }
       this.propsRoot.render(h(PropsExample))
@@ -160,21 +148,15 @@ export default defineComponent({
         return h(
           'div',
           { className: 'row' },
-          h(
-            SlimSelectReact,
-            {
-              events: { afterChange: handleAfterChangeSingle },
-              data: basicOptions
-            }
-          ),
-          h(
-            SlimSelectReact,
-            {
-              events: { afterChange: handleAfterChangeMultiple },
-              multiple: true,
-              data: basicOptions
-            }
-          )
+          h(SlimSelectReact, {
+            events: { afterChange: handleAfterChangeSingle },
+            data: basicOptions
+          }),
+          h(SlimSelectReact, {
+            events: { afterChange: handleAfterChangeMultiple },
+            multiple: true,
+            data: basicOptions
+          })
         )
       }
       this.eventsRoot.render(h(EventsExample))
@@ -201,14 +183,11 @@ export default defineComponent({
             'div',
             { className: 'column example' },
             h('div', null, h('strong', null, 'Value: '), emptySelected || "'' (empty string)"),
-            h(
-              SlimSelectReact,
-              {
-                value: emptySelected,
-                onChange: (val: any) => setEmptySelected(val as string),
-                data: emptyVmodelOptions
-              }
-            )
+            h(SlimSelectReact, {
+              value: emptySelected,
+              onChange: (val: any) => setEmptySelected(val as string),
+              data: emptyVmodelOptions
+            })
           ),
           h(
             'div',
@@ -220,15 +199,12 @@ export default defineComponent({
             'div',
             { className: 'column example' },
             h('div', null, h('strong', null, 'Value: '), JSON.stringify(emptyArraySelected)),
-            h(
-              SlimSelectReact,
-              {
-                value: emptyArraySelected,
-                onChange: (val: any) => setEmptyArraySelected(val as string[]),
-                multiple: true,
-                data: emptyVmodelOptions
-              }
-            )
+            h(SlimSelectReact, {
+              value: emptyArraySelected,
+              onChange: (val: any) => setEmptyArraySelected(val as string[]),
+              multiple: true,
+              data: emptyVmodelOptions
+            })
           ),
           h(
             'div',

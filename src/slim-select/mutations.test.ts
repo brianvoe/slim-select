@@ -108,8 +108,7 @@ describe('classifyMutations', () => {
   })
 
   test('detects option attribute mutations', () => {
-    document.body.innerHTML =
-      '<select id="s"><option value="a">A</option></select>'
+    document.body.innerHTML = '<select id="s"><option value="a">A</option></select>'
     const select = document.getElementById('s') as HTMLSelectElement
     const option = select.options[0]
 

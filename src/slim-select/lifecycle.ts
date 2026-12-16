@@ -35,10 +35,7 @@ export interface LifecycleHandlers {
 export interface LifecycleOptions {
   /** Fallback when waitForAnimation is not provided (no CSS element yet). */
   timeoutDelay: number
-  waitForAnimation?: (
-    phase: 'open' | 'close',
-    signal?: AbortSignal
-  ) => Promise<void>
+  waitForAnimation?: (phase: 'open' | 'close', signal?: AbortSignal) => Promise<void>
 }
 
 export default class Lifecycle {
@@ -97,9 +94,7 @@ export default class Lifecycle {
     }
   }
 
-  public async requestClose(
-    info: CloseInfo = { source: 'api', selectionChanged: false }
-  ): Promise<boolean> {
+  public async requestClose(info: CloseInfo = { source: 'api', selectionChanged: false }): Promise<boolean> {
     if (this.state === 'closed' || this.state === 'closing') {
       return false
     }
@@ -159,10 +154,7 @@ export default class Lifecycle {
    * Wait for the CSS animation to finish (or timeoutDelay when no waiter exists).
    * cancelPending() resolves the wait early for rapid open/close toggles.
    */
-  private waitForPhase(
-    phase: 'open' | 'close',
-    gen: number
-  ): Promise<void> {
+  private waitForPhase(phase: 'open' | 'close', gen: number): Promise<void> {
     return new Promise<void>((resolve) => {
       let settled = false
       const finish = () => {

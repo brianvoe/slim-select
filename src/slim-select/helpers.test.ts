@@ -148,9 +148,7 @@ describe('helpers module', () => {
     })
 
     test('more complex objects are equal', () => {
-      expect(
-        isEqual({ a: 1, b: { c: 'asdf' } }, { a: 1, b: { c: 'asdf' } })
-      ).toBe(true)
+      expect(isEqual({ a: 1, b: { c: 'asdf' } }, { a: 1, b: { c: 'asdf' } })).toBe(true)
     })
   })
 
@@ -183,12 +181,7 @@ describe('helpers module', () => {
       ]
 
       expect(dataStructureEqual(left, right)).toBe(true)
-      expect(
-        dataStructureEqual(left, [
-          { id: '1', text: 'One', value: '1', selected: false },
-          right[1]
-        ])
-      ).toBe(false)
+      expect(dataStructureEqual(left, [{ id: '1', text: 'One', value: '1', selected: false }, right[1]])).toBe(false)
       expect(dataStructureEqual(left, left)).toBe(true)
     })
 
@@ -197,18 +190,11 @@ describe('helpers module', () => {
 
       expect(dataStructureEqual(options, options)).toBe(true)
       expect(dataStructureEqual(options, [])).toBe(false)
-      expect(
-        dataStructureEqual(options, [{ label: 'Group', options: [] }])
-      ).toBe(false)
+      expect(dataStructureEqual(options, [{ label: 'Group', options: [] }])).toBe(false)
     })
 
     test('detects option id differences against partial data', () => {
-      expect(
-        dataStructureEqual(
-          [{ id: 'abc', text: 'One', value: '1' }],
-          [{ text: 'One', value: '1' }]
-        )
-      ).toBe(false)
+      expect(dataStructureEqual([{ id: 'abc', text: 'One', value: '1' }], [{ text: 'One', value: '1' }])).toBe(false)
     })
 
     test('matches isEqual for full option arrays', () => {
@@ -239,9 +225,7 @@ describe('helpers module', () => {
         placeholder: 'true',
         foo: 'bar'
       })
-      expect(JSON.stringify(copyOptionData(option.dataset))).toBe(
-        '{"placeholder":"true","foo":"bar"}'
-      )
+      expect(JSON.stringify(copyOptionData(option.dataset))).toBe('{"placeholder":"true","foo":"bar"}')
     })
 
     test('returns empty object for missing data', () => {
@@ -259,9 +243,7 @@ describe('helpers module', () => {
         </select>
       `
 
-      const select = document.getElementById(
-        'country-select'
-      ) as HTMLSelectElement
+      const select = document.getElementById('country-select') as HTMLSelectElement
       expect(getAssociatedLabelText(select)).toBe('Country')
     })
 
@@ -276,9 +258,7 @@ describe('helpers module', () => {
         </label>
       `
 
-      const select = document.getElementById(
-        'fruit-select'
-      ) as HTMLSelectElement
+      const select = document.getElementById('fruit-select') as HTMLSelectElement
       expect(getAssociatedLabelText(select)).toBe('Favorite fruit')
     })
 

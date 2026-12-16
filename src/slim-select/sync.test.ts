@@ -1,8 +1,5 @@
 import { describe, expect, test, vi, beforeEach } from 'vitest'
-import SyncCoordinator, {
-  resolveSelectedIds,
-  shouldSkipStructureUpdate
-} from './sync'
+import SyncCoordinator, { resolveSelectedIds, shouldSkipStructureUpdate } from './sync'
 import Store, { Option } from './store'
 import Select from './select'
 import Render from './render'
@@ -14,9 +11,7 @@ describe('sync helpers', () => {
     const store = new Store('single', [{ text: 'One', value: '1' }])
     const data = store.getData()
     expect(shouldSkipStructureUpdate(store, data)).toBe(true)
-    expect(
-      shouldSkipStructureUpdate(store, [{ text: 'Two', value: '2' }])
-    ).toBe(false)
+    expect(shouldSkipStructureUpdate(store, [{ text: 'Two', value: '2' }])).toBe(false)
   })
 
   test('resolveSelectedIds by id and value', () => {

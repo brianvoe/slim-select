@@ -60,8 +60,8 @@ export default defineComponent({
       <div class="donate-heart">♥</div>
       <h3 class="donate-title">SlimSelect is built by one developer</h3>
       <p class="donate-copy">
-        It's free, open source, and used by thousands of projects — but it's maintained in
-        spare time. A small donation keeps the fixes, docs, and new features coming.
+        It's free, open source, and used by thousands of projects — but it's maintained in spare time. A small donation
+        keeps the fixes, docs, and new features coming.
       </p>
       <p class="donate-copy donate-copy--soft">If it's saved you time, please consider chipping in.</p>
 
@@ -146,7 +146,9 @@ export default defineComponent({
   font-size: 15px;
   font-weight: 700;
   text-decoration: none;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
 
   &:hover {
     transform: translateY(-2px);

@@ -12,16 +12,10 @@ const DEFAULT_DURATION_MS = 200
 export const ANIMATION_TIMEOUT_BUFFER_MS = 50
 
 /** .ss-content open/close transitions — wait for both before lifecycle continues. */
-export const CONTENT_PANEL_TRANSITION_PROPERTIES = [
-  'transform',
-  'opacity'
-] as const
+export const CONTENT_PANEL_TRANSITION_PROPERTIES = ['transform', 'opacity'] as const
 
 /** Parse a CSS time value (e.g. "0.2s", "200ms") into milliseconds. */
-export function parseAnimationDuration(
-  cssValue: string,
-  fallback = DEFAULT_DURATION_MS
-): number {
+export function parseAnimationDuration(cssValue: string, fallback = DEFAULT_DURATION_MS): number {
   const trimmed = cssValue.trim()
   if (!trimmed) {
     return fallback
@@ -42,14 +36,9 @@ export function parseAnimationDuration(
 }
 
 /** Read --ss-animation-timing from an element's computed styles. */
-export function getAnimationDuration(
-  element: HTMLElement,
-  fallback = DEFAULT_DURATION_MS
-): number {
+export function getAnimationDuration(element: HTMLElement, fallback = DEFAULT_DURATION_MS): number {
   const computedStyle = getComputedStyle(element)
-  const cssValue = computedStyle
-    .getPropertyValue('--ss-animation-timing')
-    .trim()
+  const cssValue = computedStyle.getPropertyValue('--ss-animation-timing').trim()
   return parseAnimationDuration(cssValue, fallback)
 }
 
@@ -63,8 +52,7 @@ export function getAnimationTimeout(
   userTimeout?: number,
   fallback = DEFAULT_DURATION_MS
 ): number {
-  const fromCss =
-    getAnimationDuration(element, fallback) + ANIMATION_TIMEOUT_BUFFER_MS
+  const fromCss = getAnimationDuration(element, fallback) + ANIMATION_TIMEOUT_BUFFER_MS
 
   if (userTimeout === undefined) {
     return fromCss
@@ -75,19 +63,14 @@ export function getAnimationTimeout(
 
 /** Respect user OS accessibility preference and jsdom (no matchMedia). */
 export function prefersReducedMotion(): boolean {
-  if (
-    typeof window === 'undefined' ||
-    typeof window.matchMedia !== 'function'
-  ) {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
     return false
   }
 
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
-function normalizeTransitionProperties(
-  propertyNames?: string | readonly string[]
-): Set<string> | null {
+function normalizeTransitionProperties(propertyNames?: string | readonly string[]): Set<string> | null {
   if (propertyNames === undefined) {
     return null
   }

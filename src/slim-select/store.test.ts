@@ -220,9 +220,7 @@ describe('store module', () => {
 
       const res = store.validateDataArray(invalidData)
       expect(res).toBeInstanceOf(Error)
-      expect(res?.message).toBe(
-        'Data object must be a valid optgroup or option'
-      )
+      expect(res?.message).toBe('Data object must be a valid optgroup or option')
     })
 
     test('invalid data and valid option returns error', () => {
@@ -237,9 +235,7 @@ describe('store module', () => {
 
       const res = store.validateDataArray(invalidData)
       expect(res).toBeInstanceOf(Error)
-      expect(res?.message).toBe(
-        'Data object must be a valid optgroup or option'
-      )
+      expect(res?.message).toBe('Data object must be a valid optgroup or option')
     })
 
     test('valid option and invalid data returns error', () => {
@@ -254,9 +250,7 @@ describe('store module', () => {
 
       const res = store.validateDataArray(invalidData)
       expect(res).toBeInstanceOf(Error)
-      expect(res?.message).toBe(
-        'Data object must be a valid optgroup or option'
-      )
+      expect(res?.message).toBe('Data object must be a valid optgroup or option')
     })
 
     test('valid opt group with invalid data returns error', () => {
@@ -395,10 +389,7 @@ describe('store module', () => {
     })
 
     test("invalid data get's ignored", () => {
-      const res = store.partialToFullData([
-        { error: 'this is invalid' } as any,
-        { text: 'valid' }
-      ])
+      const res = store.partialToFullData([{ error: 'this is invalid' } as any, { text: 'valid' }])
       expect(res).toBeInstanceOf(Array)
       expect(res).toHaveLength(1)
 
@@ -913,9 +904,7 @@ describe('store module', () => {
 
   describe('preserveSelected merge', () => {
     test('does not prepend when new data contains the same option id', () => {
-      const store = new Store('single', [
-        { text: 'A', value: 'a', id: 'id-a' }
-      ])
+      const store = new Store('single', [{ text: 'A', value: 'a', id: 'id-a' }])
       store.setSelectedBy('id', ['id-a'])
 
       store.setData([{ text: 'A remote', value: 'a', id: 'id-a' }], true)
@@ -941,9 +930,7 @@ describe('store module', () => {
     })
 
     test('matches selected in optgroup options by id without prepending', () => {
-      const store = new Store('single', [
-        { text: 'A', value: 'a', id: 'id-a' }
-      ])
+      const store = new Store('single', [{ text: 'A', value: 'a', id: 'id-a' }])
       store.setSelectedBy('id', ['id-a'])
 
       store.setData(
@@ -961,20 +948,13 @@ describe('store module', () => {
     })
 
     test('dedupes when new data returns same value with a different id', () => {
-      const store = new Store('single', [
-        { text: 'Eins', value: 'eins', id: 'id-selected' }
-      ])
+      const store = new Store('single', [{ text: 'Eins', value: 'eins', id: 'id-selected' }])
       store.setSelectedBy('id', ['id-selected'])
 
-      store.setData(
-        [{ text: 'Eins', value: 'eins', id: 'id-api-new' }],
-        true
-      )
+      store.setData([{ text: 'Eins', value: 'eins', id: 'id-api-new' }], true)
 
       expect(store.getSelectedValues()).toEqual(['eins'])
-      const einsOptions = store
-        .getDataOptions()
-        .filter((o) => o.value === 'eins')
+      const einsOptions = store.getDataOptions().filter((o) => o.value === 'eins')
       expect(einsOptions).toHaveLength(1)
       expect(einsOptions[0].selected).toBe(true)
       expect(einsOptions[0].id).toBe('id-api-new')

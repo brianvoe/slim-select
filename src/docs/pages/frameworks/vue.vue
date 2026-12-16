@@ -238,8 +238,7 @@ export default defineComponent({
             }
           },
         })
-        </pre
-      >
+        </pre>
     </HighlightStyle>
 
     <HighlightStyle language="html">
@@ -385,7 +384,8 @@ export default defineComponent({
     </p>
 
     <div class="alert info">
-      <strong>Pattern:</strong> Computed values → Reactive <code>data</code> prop → v-model → afterChange callback → Update parent data
+      <strong>Pattern:</strong> Computed values → Reactive <code>data</code> prop → v-model → afterChange callback →
+      Update parent data
     </div>
 
     <div class="row">
