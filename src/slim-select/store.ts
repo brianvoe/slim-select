@@ -65,14 +65,17 @@ export default class Store {
   // Main data set, never null
   private data: (Option | Optgroup)[] = []
   private selectedOrder: string[] = []
+  public readonly keepOrder: boolean
   /** Baseline option list — restored when search is cleared (API results are temporary). */
   private catalog: (Option | Optgroup)[] | null = null
 
   constructor(
     type: 'single' | 'multiple',
-    data: (Partial<Option> | Partial<Optgroup>)[]
+    data: (Partial<Option> | Partial<Optgroup>)[],
+    keepOrder = false
   ) {
     this.selectType = type
+    this.keepOrder = type === 'multiple' && keepOrder
     this.setData(data)
     this.snapshotCatalog()
   }
@@ -254,6 +257,9 @@ export default class Store {
 
       this.setSelectedBy('id', selectedIds, allowEmptySelection)
     } else {
+      if (this.keepOrder) {
+        this.selectedOrder = this.getSelectedOptions().map((option) => this.findOptionInData(newData, option)?.id ?? '')
+      }
       this.data = newData
     }
 
@@ -388,7 +394,7 @@ export default class Store {
       }
     }
 
-    return selected
+    return this.keepOrder ? this.selectedOrderOptions(selected) : selected
   }
 
   public getOptgroupByID(id: string): Optgroup | null {
@@ -524,7 +530,8 @@ export default class Store {
   // Take in an array of options and reoder them based upon the selected order
   public selectedOrderOptions(options: Option[]): Option[] {
     const newOrder: Option[] = []
-    this.selectedOrder.forEach((id) => {
+    // setData can repeat an id when options share a value
+    new Set(this.selectedOrder).forEach((id) => {
       const option = options.find((opt) => opt.id === id)
       if (option) {
         newOrder.push(option)

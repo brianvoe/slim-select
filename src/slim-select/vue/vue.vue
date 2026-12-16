@@ -23,7 +23,7 @@ import SlimSelect, {
   Optgroup,
   Settings
 } from '../index'
-import { dataStructureEqual } from '../helpers'
+import { dataStructureEqual, selectedIdsEqual } from '../helpers'
 import { deepToRaw } from './helpers'
 
 export default defineComponent({
@@ -149,7 +149,7 @@ export default defineComponent({
       if (!this.slim) return
 
       const value = this.multiple
-        ? newVal.map((option) => option.value)
+        ? this.slim.getSelected()
         : newVal.length > 0
           ? newVal[0].value
           : ''
@@ -169,7 +169,7 @@ export default defineComponent({
 
       const valueChanged =
         Array.isArray(value) && Array.isArray(this.value)
-          ? JSON.stringify(value.sort()) !== JSON.stringify(this.value.sort())
+          ? !selectedIdsEqual(value, this.value, this.slim.settings.keepOrder)
           : this.value !== value
 
       if (valueChanged && (currentValueExists || newValueIsValid)) {

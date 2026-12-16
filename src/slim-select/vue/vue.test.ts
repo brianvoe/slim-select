@@ -97,6 +97,26 @@ describe('SlimSelect Vue Component', () => {
       expect(selected).toEqual(['2', '3'])
     })
 
+    test('keepOrder emits a reorder without sorting the parent modelValue', async () => {
+      const modelValue = ['opt3', 'opt1', 'opt2']
+      wrapper = mount(SlimSelectVue, {
+        props: { modelValue, multiple: true, settings: { keepOrder: true }, data: THREE_OPTIONS }
+      })
+      await nextTick()
+      wrapper.vm.slim.setSelected(['opt2', 'opt3', 'opt1'])
+      expect(wrapper.emitted('update:modelValue')).toEqual([[['opt2', 'opt3', 'opt1']]])
+      expect(modelValue).toEqual(['opt3', 'opt1', 'opt2'])
+    })
+
+    test('emits values in option order when keepOrder is off', async () => {
+      wrapper = mount(SlimSelectVue, {
+        props: { modelValue: ['opt1'], multiple: true, data: [...THREE_OPTIONS].reverse() }
+      })
+      await nextTick()
+      wrapper.vm.slim.render.content.list.querySelector('.ss-option').click()
+      expect(wrapper.emitted('update:modelValue')).toEqual([[['opt3', 'opt1']]])
+    })
+
     test('emits update:modelValue when selection changes', async () => {
       wrapper = mount(SlimSelectVue, {
         props: {
