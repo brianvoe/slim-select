@@ -97,7 +97,9 @@ export default defineComponent({
     // Parent changed v-model — sync selection into SlimSelect
     modelValue: {
       handler: function (newVal: string | string[] | undefined) {
-        if (!this.slim) return
+        if (!this.slim) {
+          return
+        }
         this.syncModelValueToSlimSelect(false)
       }
     },
@@ -105,7 +107,9 @@ export default defineComponent({
     // After setData, re-apply modelValue so selection is not lost on structure replace.
     data: {
       handler: function (newData) {
-        if (!this.slim) return
+        if (!this.slim) {
+          return
+        }
         if (
           this.lastAppliedData !== null &&
           dataStructureEqual(this.lastAppliedData, toRaw(newData))
@@ -146,7 +150,9 @@ export default defineComponent({
       newVal: Option[],
       ogAfterChange?: (newVal: Option[]) => void
     ): void {
-      if (!this.slim) return
+      if (!this.slim) {
+        return
+      }
 
       const value = this.multiple
         ? this.slim.getSelected()
@@ -207,7 +213,9 @@ export default defineComponent({
      * placeholder option so the UI shows blank instead of defaulting to the first item.
      */
     syncModelValueToSlimSelect(runAfterChange: boolean = false): void {
-      if (!this.slim) return
+      if (!this.slim) {
+        return
+      }
 
       // undefined modelValue = parent hasn't bound v-model; leave SlimSelect as-is
       if (this.$props.modelValue === undefined) {

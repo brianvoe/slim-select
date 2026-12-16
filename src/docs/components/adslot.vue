@@ -103,7 +103,9 @@ export default defineComponent({
       let mainContent = null
       for (const selector of contentSelectors) {
         mainContent = document.querySelector(selector)
-        if (mainContent) break
+        if (mainContent) {
+          break
+        }
       }
 
       if (!mainContent) {
@@ -171,14 +173,18 @@ export default defineComponent({
 
     // Initialize ad
     async initializeAd() {
-      if (this.isAdInitialized || !this.shouldShowAd) return
+      if (this.isAdInitialized || !this.shouldShowAd) {
+        return
+      }
 
       try {
         await this.ensureScript()
         await nextTick()
 
         const ins = this.$el?.querySelector('ins.adsbygoogle') as HTMLElement | null
-        if (!ins) return
+        if (!ins) {
+          return
+        }
 
         // Check if already initialized
         if (ins.getAttribute('data-adsbygoogle-status')) {

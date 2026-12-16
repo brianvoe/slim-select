@@ -90,7 +90,9 @@ export default class Store {
 
     // Loop through each data object
     for (let dataObj of data) {
-      if (!dataObj) continue
+      if (!dataObj) {
+        continue
+      }
 
       // Optgroup
       if (dataObj instanceof Optgroup || 'label' in dataObj) {
@@ -133,7 +135,9 @@ export default class Store {
   ): (Option | Optgroup)[] {
     let dataFinal: (Option | Optgroup)[] = []
     data.forEach((dataObj) => {
-      if (!dataObj) return
+      if (!dataObj) {
+        return
+      }
 
       // Optgroup
       if (dataObj instanceof Optgroup || 'label' in dataObj) {

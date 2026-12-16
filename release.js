@@ -110,8 +110,12 @@ function commitReleaseChanges() {
   }
 
   log(`   Staging: ${RELEASE_PATHS.join(', ')}`, 'cyan')
-  if (!exec(`git add ${RELEASE_PATHS.join(' ')}`)) return false
-  if (!exec('git commit -m "output - dist/docs update"')) return false
+  if (!exec(`git add ${RELEASE_PATHS.join(' ')}`)) {
+    return false
+  }
+  if (!exec('git commit -m "output - dist/docs update"')) {
+    return false
+  }
   log('✅ Release changes committed!', 'green')
 
   const otherChanges = execOutput('git status --porcelain')
@@ -142,12 +146,18 @@ async function createAndPushTag(version) {
   }
 
   log(`\n🏷️  Creating tag ${tag}...`, 'yellow')
-  if (!exec(`git tag -a ${tag} -m "Release ${tag}"`)) return false
+  if (!exec(`git tag -a ${tag} -m "Release ${tag}"`)) {
+    return false
+  }
   log(`✅ Tag ${tag} created!`, 'green')
 
   log('\n📤 Pushing commits and tag to remote...', 'yellow')
-  if (!exec('git push')) return false
-  if (!exec(`git push origin ${tag}`)) return false
+  if (!exec('git push')) {
+    return false
+  }
+  if (!exec(`git push origin ${tag}`)) {
+    return false
+  }
   log(`✅ Tag ${tag} pushed to remote!`, 'green')
 
   return true
@@ -165,9 +175,15 @@ function validateVersion(currentVersion, newVersion) {
   const [major2, minor2, patch2] = newVersion.split('.').map(Number)
 
   // Check if new version is greater than current
-  if (major2 > major1) return 'major'
-  if (major2 === major1 && minor2 > minor1) return 'minor'
-  if (major2 === major1 && minor2 === minor1 && patch2 > patch1) return 'patch'
+  if (major2 > major1) {
+    return 'major'
+  }
+  if (major2 === major1 && minor2 > minor1) {
+    return 'minor'
+  }
+  if (major2 === major1 && minor2 === minor1 && patch2 > patch1) {
+    return 'patch'
+  }
 
   log('❌ New version must be greater than current version', 'red')
   log(`   Current: ${currentVersion}`, 'yellow')

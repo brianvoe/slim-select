@@ -23,9 +23,15 @@ test.describe('keyboard navigation', () => {
 
     const selected = await getSelected(page, 'keyboard')
     expect(selected).toHaveLength(1)
-    if (label === 'One') expect(selected).toEqual(['one'])
-    if (label === 'Two') expect(selected).toEqual(['two'])
-    if (label === 'Three') expect(selected).toEqual(['three'])
+    if (label === 'One') {
+      expect(selected).toEqual(['one'])
+    }
+    if (label === 'Two') {
+      expect(selected).toEqual(['two'])
+    }
+    if (label === 'Three') {
+      expect(selected).toEqual(['three'])
+    }
   })
 
   test('Escape closes from search input', async ({ page }) => {

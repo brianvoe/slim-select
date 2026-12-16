@@ -23,7 +23,9 @@ export default defineConfig({
       output: {
         exports: 'default',
         assetFileNames: (assetInfo) => {
-          if (assetInfo.name === 'style.css') return 'slimselect.css'
+          if (assetInfo.name === 'style.css') {
+            return 'slimselect.css'
+          }
           return assetInfo.name || 'asset'
         },
         banner: '/*! SlimSelect - Advanced select dropdown */',

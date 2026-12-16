@@ -899,8 +899,12 @@ export default class Render {
       for (let i = 0; i < currentNodes.length; i++) {
         if (selectedOptions[d].id === String(currentNodes[i].dataset.id)) {
           const chip = currentNodes[i]
-          if (chip.classList.contains(valueOut)) continue
-          if (chip !== liveChip) this.main.values.insertBefore(chip, liveChip)
+          if (chip.classList.contains(valueOut)) {
+            continue
+          }
+          if (chip !== liveChip) {
+            this.main.values.insertBefore(chip, liveChip)
+          }
           shouldAdd = false
           break
         }
@@ -1370,7 +1374,9 @@ export default class Render {
 
     const debouncedSearch: (typed: string) => void = debounce((typed: string) => {
       // Adding an option or closing has already reset the search
-      if (typed !== '' && input.value === '') return
+      if (typed !== '' && input.value === '') {
+        return
+      }
       this.callbacks.search(input.value)
     }, 100)
 

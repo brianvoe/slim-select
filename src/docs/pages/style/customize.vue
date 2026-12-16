@@ -82,7 +82,9 @@ export default defineComponent({
       const style = document.getElementById(
         'dynamic-variables'
       ) as HTMLStyleElement
-      if (!style) return
+      if (!style) {
+        return
+      }
 
       style.textContent = `
             .variable-showcase {

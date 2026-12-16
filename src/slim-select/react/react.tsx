@@ -102,7 +102,9 @@ const SlimSelect = forwardRef<SlimSelectRef, SlimSelectProps>(
       val: string | string[] | undefined,
       runAfterChange: boolean = false
     ) => {
-      if (!slimSelectRef.current) return
+      if (!slimSelectRef.current) {
+        return
+      }
 
       if (val === undefined) {
         return
@@ -140,7 +142,9 @@ const SlimSelect = forwardRef<SlimSelectRef, SlimSelectProps>(
     }
 
     const handleAfterChange = (newVal: Option[]) => {
-      if (!slimSelectRef.current) return
+      if (!slimSelectRef.current) {
+        return
+      }
 
       const multi = multipleRef.current
       const newValue = multi
@@ -188,7 +192,9 @@ const SlimSelect = forwardRef<SlimSelectRef, SlimSelectProps>(
 
     // Initialize SlimSelect once on mount
     useEffect(() => {
-      if (!selectRef.current) return
+      if (!selectRef.current) {
+        return
+      }
 
       const config: Config = {
         select: selectRef.current,
@@ -241,7 +247,9 @@ const SlimSelect = forwardRef<SlimSelectRef, SlimSelectProps>(
 
     // Parent changed options — skip when structure unchanged; re-apply value after setData
     useEffect(() => {
-      if (!slimSelectRef.current || isInitialMount.current) return
+      if (!slimSelectRef.current || isInitialMount.current) {
+        return
+      }
 
       if (
         lastAppliedDataRef.current !== null &&
