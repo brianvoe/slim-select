@@ -1368,7 +1368,9 @@ export default class Render {
     // Hide from screen readers by default (shown when opened)
     input.setAttribute('aria-hidden', 'true')
 
-    const debouncedSearch = debounce(() => {
+    const debouncedSearch: (typed: string) => void = debounce((typed: string) => {
+      // Adding an option or closing has already reset the search
+      if (typed !== '' && input.value === '') return
       this.callbacks.search(input.value)
     }, 100)
 
@@ -1376,7 +1378,7 @@ export default class Render {
       if ((e.target as HTMLInputElement).value !== '') {
         this.clearValueChipHighlight()
       }
-      debouncedSearch()
+      debouncedSearch(input.value)
     }
 
     // Deal with keyboard events on search input field

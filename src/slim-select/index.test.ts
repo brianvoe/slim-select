@@ -1340,6 +1340,38 @@ describe('SlimSelect Module', () => {
       expect(slim.render.content.search.input.value).toBe('')
       expect(slim.render.content.list.querySelectorAll('.ss-option')).toHaveLength(3)
     })
+
+    test.each(['adding an option', 'closing'])('%s right after typing does not run an empty search', async (action) => {
+      const search = vi.fn().mockReturnValue([])
+
+      slim.destroy()
+      slim = new SlimSelect({
+        select: '#searchTest',
+        data: [
+          { value: 'a', text: 'A' },
+          { value: 'b', text: 'B' }
+        ],
+        events: { search, addable: (value: string) => value }
+      })
+
+      slim.open()
+      const input = slim.render.content.search.input
+      input.value = 'Custom'
+      input.dispatchEvent(new Event('input'))
+      if (action === 'closing') {
+        slim.close()
+      } else {
+        slim.render.content.search.addable!.main.click()
+      }
+
+      // Wait past the search debounce
+      await new Promise((resolve) => setTimeout(resolve, 150))
+
+      expect(search).not.toHaveBeenCalled()
+      expect(slim.store.getDataOptions().map((option) => option.value)).toEqual(
+        action === 'closing' ? ['a', 'b'] : ['a', 'b', 'Custom']
+      )
+    })
   })
 
   describe('local search', () => {
