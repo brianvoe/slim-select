@@ -24,9 +24,10 @@ export default defineComponent({
   <div id="keepOrder" class="content">
     <h2 class="header">keepOrder</h2>
     <p>
-      The keepOrder setting controls how SlimSelect returns selected values in multi-select mode, allowing you to choose
-      between DOM order (how options appear in the HTML) or selection order (the order in which users clicked/selected
-      the options).
+      The keepOrder setting controls the order of selected values in multi-select mode, allowing you to choose between
+      DOM order (how options appear in the HTML) or selection order (the order in which users clicked/selected the
+      options). It applies to the selected chips, <code>getSelected()</code>, the options passed to
+      <code>beforeChange</code> and <code>afterChange</code>, and the values emitted by the React and Vue components.
     </p>
     <p>
       This setting is particularly useful when the order of selections matters for your application logic, such as when
@@ -51,6 +52,33 @@ export default defineComponent({
       <li><code>keepOrder: false</code> → returns <code>['Apple', 'Banana', 'Cherry']</code> (DOM order)</li>
       <li><code>keepOrder: true</code> → returns <code>['Cherry', 'Apple', 'Banana']</code> (click order)</li>
     </ul>
+
+    <h3>Form submission</h3>
+    <p>
+      keepOrder does not change what the browser submits. A native <code>&lt;select multiple&gt;</code> always submits
+      its values in option order, and so does anything that serializes the form, such as
+      <code>new FormData(form)</code> or jQuery's <code>serialize()</code>. The dropdown list also keeps its original
+      order.
+    </p>
+    <p>
+      If your server needs the values in selection order, send <code>getSelected()</code> yourself. For a regular form
+      submit, you can replace the select's entries when the form data is built:
+    </p>
+    <HighlightStyle language="javascript">
+      <pre>
+        const slim = new SlimSelect({
+          select: '#tags',
+          settings: {
+            keepOrder: true
+          }
+        })
+
+        document.querySelector('#tagsForm').addEventListener('formdata', (e) => {
+          e.formData.delete('tags')
+          slim.getSelected().forEach((value) => e.formData.append('tags', value))
+        })
+      </pre>
+    </HighlightStyle>
 
     <p>Values: <strong>true</strong> | <strong>false</strong></p>
     <p>Default: <strong>false</strong></p>
@@ -77,7 +105,7 @@ export default defineComponent({
     <h3>Via html</h3>
     <HighlightStyle language="html">
       <pre>
-        &lt;select ref="closable" multiple&gt;
+        &lt;select id="keepOrder" multiple&gt;
           &lt;option value="value1"&gt;Value 1&lt;/option&gt;
           &lt;option value="value2"&gt;Value 2&lt;/option&gt;
           &lt;option value="value3"&gt;Value 3&lt;/option&gt;

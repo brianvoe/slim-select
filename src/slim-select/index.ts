@@ -168,10 +168,6 @@ export default class SlimSelect {
     // Set store class
     const data = config.data ? config.data : this.select.getData()
     this.store = new Store(this.settings.isMultiple ? 'multiple' : 'single', data, this.settings.keepOrder)
-    if (this.store.keepOrder) {
-      // The select can join or change forms, so listen on the document
-      document.addEventListener('formdata', this.orderFormData, true)
-    }
 
     // If data is passed update the original select element
     if (config.data) {
@@ -369,27 +365,6 @@ export default class SlimSelect {
 
   public getSelected(): string[] {
     return this.store.getSelectedValues()
-  }
-
-  /** Browsers submit options in DOM order, so put this select's entries in selection order. */
-  private orderFormData = ({ formData, target }: FormDataEvent): void => {
-    const { name, form, selectedOptions } = this.selectEl
-    if (form !== target) return
-
-    const enabled = Array.from(selectedOptions).filter((option) => !option.matches(':disabled'))
-    const values = enabled.map((option) => option.value)
-    const ordered = this.getSelected().filter((value) => values.includes(value))
-
-    // Other fields can share the name, so only replace a unique match
-    const entries = Array.from(formData)
-    const named = entries.filter(([key]) => key === name)
-    const matches = named.flatMap((_, i) => (values.every((value, j) => named[i + j]?.[1] === value) ? [i] : []))
-    if (matches.length !== 1 || ordered.length !== values.length) return
-
-    // Rebuild every entry so the other fields keep their positions
-    ordered.forEach((value, i) => (named[matches[0] + i][1] = value))
-    for (const [key] of entries) formData.delete(key)
-    for (const [key, value] of entries) formData.append(key, value)
   }
 
   // Will take in a string or array of strings and set the selected by either the id or value
@@ -597,7 +572,6 @@ export default class SlimSelect {
   }
 
   public destroy(): void {
-    document.removeEventListener('formdata', this.orderFormData, true)
     this.lifecycle.destroy()
 
     this.render.stopPositionTracking()
