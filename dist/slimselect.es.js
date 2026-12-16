@@ -81,12 +81,9 @@ function a(e, n, r = t) {
 function o() {
 	return typeof window > "u" || typeof window.matchMedia != "function" ? !1 : window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
-function s(e) {
-	return e === void 0 ? null : new Set(Array.isArray(e) ? e : [e]);
-}
-function c(e, n, r = t, i) {
+function s(e, n, r = t, i) {
 	if (o() || i?.aborted) return Promise.resolve();
-	let a = s(n);
+	let a = n === void 0 ? null : new Set(Array.isArray(n) ? n : [n]);
 	return new Promise((t) => {
 		let n = null, o = !1, s = () => {
 			o || (o = !0, e.removeEventListener("transitionend", l), i?.removeEventListener("abort", c), n && clearTimeout(n), t());
@@ -96,7 +93,7 @@ function c(e, n, r = t, i) {
 		i?.addEventListener("abort", c, { once: !0 }), e.addEventListener("transitionend", l), n = setTimeout(s, r);
 	});
 }
-function l(e, n, r = t, i) {
+function c(e, n, r = t, i) {
 	return o() || i?.aborted ? Promise.resolve() : new Promise((t) => {
 		let a = null, o = !1, s = () => {
 			o || (o = !0, e.removeEventListener("animationend", l), i?.removeEventListener("abort", c), a && clearTimeout(a), t());
@@ -107,7 +104,7 @@ function l(e, n, r = t, i) {
 	});
 }
 // src/slim-select/settings.ts
-var u = 768, d = class {
+var l = 768, u = class {
 	id = "";
 	style = "";
 	class = [];
@@ -150,11 +147,11 @@ var u = 768, d = class {
 	modal;
 	modalTitle;
 	constructor(e) {
-		e ||= {}, this.id = "ss-" + h(), this.style = e.style || "", this.class = e.class || [], this.disabled = e.disabled !== void 0 && e.disabled, this.alwaysOpen = e.alwaysOpen !== void 0 && e.alwaysOpen, this.showSearch = e.showSearch === void 0 || e.showSearch, this.focusSearch = e.focusSearch === void 0 ? typeof window > "u" || window.innerWidth >= 768 : e.focusSearch, this.keepSearch = e.keepSearch !== void 0 && e.keepSearch, this.ariaLabel = e.ariaLabel || "Combobox", this.searchPlaceholder = e.searchPlaceholder || "Search...", this.searchText = e.searchText || "No Results", this.searchingText = e.searchingText || "Searching...", this.resultsText = e.resultsText || "{count} results available", this.deselectText = e.deselectText || "Clear", this.removeText = e.removeText || "Remove", this.searchHighlight = e.searchHighlight !== void 0 && e.searchHighlight, this.closeOnSelect = e.closeOnSelect === void 0 || e.closeOnSelect, this.contentLocation = e.contentLocation || document.body, this.contentPosition = e.contentPosition || "absolute", this.contentWidth = e.contentWidth || "", this.openPosition = e.openPosition || "auto", this.placeholderText = e.placeholderText === void 0 ? "Select Value" : e.placeholderText, this.allowDeselect = e.allowDeselect !== void 0 && e.allowDeselect, this.hideSelected = e.hideSelected !== void 0 && e.hideSelected, this.multiString = e.multiString !== void 0 && e.multiString, this.keepOrder = e.keepOrder !== void 0 && e.keepOrder, this.showOptionTooltips = e.showOptionTooltips !== void 0 && e.showOptionTooltips, this.minSelected = e.minSelected || 0, this.maxSelected = e.maxSelected || 1e3, this.timeoutDelay = e.timeoutDelay || 200, this.maxValuesShown = e.maxValuesShown || 20, this.maxValuesMessage = e.maxValuesMessage || "{number} selected", this.addableText = e.addableText || "Press \"Enter\" to add {value}", this.selectAll = e.selectAll !== void 0 && e.selectAll, this.selectAllText = e.selectAllText || "Select All", this.unselectAllText = e.unselectAllText || "Unselect All", this.modal = e.modal || "mobile", this.modalTitle = e.modalTitle || "";
+		e ||= {}, this.id = "ss-" + m(), this.style = e.style || "", this.class = e.class || [], this.disabled = e.disabled !== void 0 && e.disabled, this.alwaysOpen = e.alwaysOpen !== void 0 && e.alwaysOpen, this.showSearch = e.showSearch === void 0 || e.showSearch, this.focusSearch = e.focusSearch === void 0 ? typeof window > "u" || window.innerWidth >= 768 : e.focusSearch, this.keepSearch = e.keepSearch !== void 0 && e.keepSearch, this.ariaLabel = e.ariaLabel || "Combobox", this.searchPlaceholder = e.searchPlaceholder || "Search...", this.searchText = e.searchText || "No Results", this.searchingText = e.searchingText || "Searching...", this.resultsText = e.resultsText || "{count} results available", this.deselectText = e.deselectText || "Clear", this.removeText = e.removeText || "Remove", this.searchHighlight = e.searchHighlight !== void 0 && e.searchHighlight, this.closeOnSelect = e.closeOnSelect === void 0 || e.closeOnSelect, this.contentLocation = e.contentLocation || document.body, this.contentPosition = e.contentPosition || "absolute", this.contentWidth = e.contentWidth || "", this.openPosition = e.openPosition || "auto", this.placeholderText = e.placeholderText === void 0 ? "Select Value" : e.placeholderText, this.allowDeselect = e.allowDeselect !== void 0 && e.allowDeselect, this.hideSelected = e.hideSelected !== void 0 && e.hideSelected, this.multiString = e.multiString !== void 0 && e.multiString, this.keepOrder = e.keepOrder !== void 0 && e.keepOrder, this.showOptionTooltips = e.showOptionTooltips !== void 0 && e.showOptionTooltips, this.minSelected = e.minSelected || 0, this.maxSelected = e.maxSelected || 1e3, this.timeoutDelay = e.timeoutDelay || 200, this.maxValuesShown = e.maxValuesShown || 20, this.maxValuesMessage = e.maxValuesMessage || "{number} selected", this.addableText = e.addableText || "Press \"Enter\" to add {value}", this.selectAll = e.selectAll !== void 0 && e.selectAll, this.selectAllText = e.selectAllText || "Select All", this.unselectAllText = e.unselectAllText || "Unselect All", this.modal = e.modal || "mobile", this.modalTitle = e.modalTitle || "";
 	}
 };
 // src/slim-select/helpers.ts
-function f(e) {
+function d(e) {
 	if (!e) return {};
 	let t = {};
 	for (let n of Object.keys(e)) {
@@ -163,21 +160,21 @@ function f(e) {
 	}
 	return t;
 }
-function p(e) {
+function f(e) {
 	let t = e.cloneNode(!0);
 	return t.querySelectorAll("select, option, optgroup, textarea, input, button").forEach((e) => e.remove()), t.textContent?.replace(/\s+/g, " ").trim() || "";
 }
-function m(e) {
+function p(e) {
 	if (e.labels && e.labels.length > 0) {
-		let t = Array.from(e.labels).map(p).filter(Boolean);
+		let t = Array.from(e.labels).map(f).filter(Boolean);
 		if (t.length > 0) return [...new Set(t)].join(" ");
 	}
 	return e.getAttribute("aria-label")?.trim() || "";
 }
-function h() {
+function m() {
 	return Math.random().toString(36).substring(2, 10);
 }
-function g(e, t) {
+function h(e, t) {
 	function n(e, n) {
 		return n && e && e.classList && e.classList.contains(n) || n && e && e.dataset && e.dataset.id && e.dataset.id === t ? e : null;
 	}
@@ -186,7 +183,7 @@ function g(e, t) {
 	}
 	return n(e, t) || r(e, t);
 }
-function _(e, t = 50, n = !1) {
+function g(e, t = 50, n = !1) {
 	let r;
 	return function(...i) {
 		let a = self, o = () => {
@@ -195,12 +192,13 @@ function _(e, t = 50, n = !1) {
 		clearTimeout(r), r = setTimeout(o, t), s && e.apply(a, i);
 	};
 }
-function v(e, t) {
+function _(e, t, n = !1) {
 	if (e.length !== t.length) return !1;
-	let n = [...e].sort(), r = [...t].sort();
-	return n.every((e, t) => e === r[t]);
+	if (n) return e.every((e, n) => e === t[n]);
+	let r = [...e].sort(), i = [...t].sort();
+	return r.every((e, t) => e === i[t]);
 }
-var y = [
+var v = [
 	"id",
 	"value",
 	"text",
@@ -214,13 +212,13 @@ var y = [
 	"style",
 	"mandatory"
 ];
-function b(e, t) {
+function y(e, t) {
 	let n = Object.keys(e), r = Object.keys(t);
 	if (n.length !== r.length) return !1;
 	for (let r of n) if (e[r] !== t[r]) return !1;
 	return !0;
 }
-function x(e, t) {
+function b(e, t) {
 	switch (t) {
 		case "id": return e.id || "";
 		case "value": return e.value === void 0 ? e.text || "" : e.value || "";
@@ -237,14 +235,14 @@ function x(e, t) {
 		default: return e.data || {};
 	}
 }
-function S(e) {
+function x(e) {
 	return !!e && typeof e == "object" && "label" in e && "options" in e;
 }
-function C(e, t) {
-	for (let n of y) if (x(e, n) !== x(t, n)) return !1;
-	return b(e.data || {}, t.data || {});
+function S(e, t) {
+	for (let n of v) if (b(e, n) !== b(t, n)) return !1;
+	return y(e.data || {}, t.data || {});
 }
-function w(e, t) {
+function C(e, t) {
 	let n = (e) => ({
 		id: e.id || "",
 		label: e.label || "",
@@ -254,30 +252,30 @@ function w(e, t) {
 	if (r.id !== i.id || r.label !== i.label || r.selectAll !== i.selectAll || r.closable !== i.closable) return !1;
 	let a = e.options || [], o = t.options || [];
 	if (a.length !== o.length) return !1;
-	for (let e = 0; e < a.length; e++) if (!C(a[e], o[e])) return !1;
+	for (let e = 0; e < a.length; e++) if (!S(a[e], o[e])) return !1;
 	return !0;
 }
-function T(e, t) {
+function w(e, t) {
 	if (e === t) return !0;
 	if (e.length !== t.length) return !1;
 	for (let n = 0; n < e.length; n++) {
-		let r = e[n], i = t[n], a = S(r);
-		if (a !== S(i)) return !1;
+		let r = e[n], i = t[n], a = x(r);
+		if (a !== x(i)) return !1;
 		if (a) {
-			if (!w(r, i)) return !1;
-		} else if (!C(r, i)) return !1;
+			if (!C(r, i)) return !1;
+		} else if (!S(r, i)) return !1;
 	}
 	return !0;
 }
-function E(e) {
+function T(e) {
 	let t = e.replace(/[A-Z\u00C0-\u00D6\u00D8-\u00DE]/g, (e) => "-" + e.toLowerCase());
 	return e[0] === e[0].toUpperCase() ? t.substring(1) : t;
 }
-function D(e, t = typeof window < "u" ? window.innerWidth : 768) {
+function E(e, t = typeof window < "u" ? window.innerWidth : 768) {
 	return e === "on" || e === "mobile" && t < 768;
 }
 // src/slim-select/events.ts
-var O = class {
+var D = class {
 	handlers;
 	attached = !1;
 	constructor(e) {
@@ -295,16 +293,16 @@ var O = class {
 	detach(e) {
 		this.attached && (this.attached = !1, this.detachDocumentClick(), window.removeEventListener("resize", this.resizeHandler, !1), e.listenScroll && window.removeEventListener("scroll", this.scrollHandler, !1), document.removeEventListener("visibilitychange", this.visibilityHandler));
 	}
-	resizeHandler = _(() => {
+	resizeHandler = g(() => {
 		this.handlers.onWindowResize();
 	});
-	scrollHandler = _(() => {
+	scrollHandler = g(() => {
 		this.handlers.onWindowScroll();
 	});
 	visibilityHandler = () => {
 		this.handlers.onVisibilityChange();
 	};
-}, k = class {
+}, O = class {
 	handlers;
 	options;
 	state = "closed";
@@ -364,7 +362,7 @@ var O = class {
 			this.generation;
 		});
 	}
-}, A = class {
+}, k = class {
 	id;
 	value;
 	text;
@@ -379,35 +377,36 @@ var O = class {
 	data;
 	mandatory;
 	constructor(e) {
-		this.id = !e.id || e.id === "" ? h() : e.id, this.value = e.value === void 0 ? e.text || "" : e.value || "", this.text = e.text || "", this.html = e.html || "", this.defaultSelected = e.defaultSelected !== void 0 && e.defaultSelected, this.selected = e.selected !== void 0 && e.selected, this.display = e.display === void 0 || e.display, this.disabled = e.disabled !== void 0 && e.disabled, this.mandatory = e.mandatory !== void 0 && e.mandatory, this.placeholder = e.placeholder !== void 0 && e.placeholder, this.class = e.class || "", this.style = e.style || "", this.data = f(e.data);
+		this.id = !e.id || e.id === "" ? m() : e.id, this.value = e.value === void 0 ? e.text || "" : e.value || "", this.text = e.text || "", this.html = e.html || "", this.defaultSelected = e.defaultSelected !== void 0 && e.defaultSelected, this.selected = e.selected !== void 0 && e.selected, this.display = e.display === void 0 || e.display, this.disabled = e.disabled !== void 0 && e.disabled, this.mandatory = e.mandatory !== void 0 && e.mandatory, this.placeholder = e.placeholder !== void 0 && e.placeholder, this.class = e.class || "", this.style = e.style || "", this.data = d(e.data);
 	}
-}, j = class {
+}, A = class {
 	id;
 	label;
 	selectAll;
 	closable;
 	options;
 	constructor(e) {
-		if (this.id = !e.id || e.id === "" ? h() : e.id, this.label = e.label || "", this.selectAll = e.selectAll !== void 0 && e.selectAll, this.closable = e.closable || "off", this.options = [], e.options) for (let t of e.options) this.options.push(new A(t));
+		if (this.id = !e.id || e.id === "" ? m() : e.id, this.label = e.label || "", this.selectAll = e.selectAll !== void 0 && e.selectAll, this.closable = e.closable || "off", this.options = [], e.options) for (let t of e.options) this.options.push(new k(t));
 	}
-}, M = class {
+}, j = class {
 	selectType = "single";
 	data = [];
 	selectedOrder = [];
+	keepOrder;
 	catalog = null;
-	constructor(e, t) {
-		this.selectType = e, this.setData(t), this.snapshotCatalog();
+	constructor(e, t, n = !1) {
+		this.selectType = e, this.keepOrder = e === "multiple" && n, this.setData(t), this.snapshotCatalog();
 	}
 	validateDataArray(e) {
 		if (!Array.isArray(e)) return /* @__PURE__ */ Error("Data must be an array");
 		for (let t of e) if (t) {
-			if (t instanceof j || "label" in t) {
+			if (t instanceof A || "label" in t) {
 				if (!("label" in t)) return /* @__PURE__ */ Error("Optgroup must have a label");
 				if ("options" in t && t.options) for (let e of t.options) {
 					let t = this.validateOption(e);
 					if (t) return t;
 				}
-			} else if (t instanceof A || "text" in t) {
+			} else if (t instanceof k || "text" in t) {
 				let e = this.validateOption(t);
 				if (e) return e;
 			} else return /* @__PURE__ */ Error("Data object must be a valid optgroup or option");
@@ -421,13 +420,13 @@ var O = class {
 		let t = [];
 		return e.forEach((e) => {
 			if (e) {
-				if (e instanceof j || "label" in e) {
+				if (e instanceof A || "label" in e) {
 					let n = [];
 					"options" in e && e.options && e.options.forEach((e) => {
-						n.push(new A(e));
-					}), n.length > 0 && t.push(new j(e));
+						n.push(new k(e));
+					}), n.length > 0 && t.push(new A(e));
 				}
-				(e instanceof A || "text" in e) && t.push(new A(e));
+				(e instanceof k || "text" in e) && t.push(new k(e));
 			}
 		}), t;
 	}
@@ -438,19 +437,19 @@ var O = class {
 		return this.cloneData(this.catalog ?? this.data);
 	}
 	cloneData(e) {
-		return e.map((e) => e instanceof j ? new j({
+		return e.map((e) => e instanceof A ? new A({
 			id: e.id,
 			label: e.label,
 			selectAll: e.selectAll,
 			closable: e.closable,
-			options: e.options.map((e) => new A(e instanceof A ? { ...e } : e))
-		}) : new A({ ...e }));
+			options: e.options.map((e) => new k(e instanceof k ? { ...e } : e))
+		}) : new k({ ...e }));
 	}
 	optionMatchesSelected(e, t) {
 		return e.id === t.id || t.value !== "" && e.value !== "" && e.value === t.value;
 	}
 	findOptionInData(e, t) {
-		for (let n of e) if (n instanceof A) {
+		for (let n of e) if (n instanceof k) {
 			if (this.optionMatchesSelected(n, t)) return n;
 		} else for (let e of n.options) if (this.optionMatchesSelected(e, t)) return e;
 		return null;
@@ -468,7 +467,7 @@ var O = class {
 				return t ? t.id : e.id;
 			});
 			this.setSelectedBy("id", i, t);
-		} else this.data = n;
+		} else this.keepOrder && (this.selectedOrder = this.getSelectedOptions().map((e) => this.findOptionInData(n, e)?.id ?? "")), this.data = n;
 		!t && this.selectType === "single" && this.setSelectedBy("id", this.getSelected(), !1);
 	}
 	getData(e = !0) {
@@ -479,19 +478,19 @@ var O = class {
 	}
 	addOption(e, t = !1) {
 		if (t) {
-			let t = [new A(e)];
+			let t = [new k(e)];
 			this.setData(t.concat(this.getData()));
-		} else this.setData(this.getData().concat(new A(e)));
+		} else this.setData(this.getData().concat(new k(e)));
 	}
 	setSelectedBy(e, t, n = !1) {
 		let r = null, i = !1, a = [];
 		for (let n of this.data) {
-			if (n instanceof j) for (let o of n.options) {
+			if (n instanceof A) for (let o of n.options) {
 				r ||= o;
 				let n = o[e] || "";
 				o.selected = !i && t.includes(n), o.selected && (a.push(o), this.selectType === "single" && (i = !0));
 			}
-			n instanceof A && (r ||= n, n.selected = !i && t.includes(n[e]), n.selected && (a.push(n), this.selectType === "single" && (i = !0)));
+			n instanceof k && (r ||= n, n.selected = !i && t.includes(n[e]), n.selected && (a.push(n), this.selectType === "single" && (i = !0)));
 		}
 		this.selectType === "single" && r && !i && !n && (r.selected = !0, a.push(r));
 		let o = t.map((t) => a.find((n) => n[e] === t)?.id || "");
@@ -505,16 +504,16 @@ var O = class {
 	}
 	getSelectedOptions() {
 		let e = [];
-		for (let t of this.data) if (t instanceof j) for (let n of t.options) n.selected && e.push(n);
+		for (let t of this.data) if (t instanceof A) for (let n of t.options) n.selected && e.push(n);
 		else t.selected && e.push(t);
-		return e;
+		return this.keepOrder ? this.selectedOrderOptions(e) : e;
 	}
 	getOptgroupByID(e) {
-		for (let t of this.data) if (t instanceof j && t.id === e) return t;
+		for (let t of this.data) if (t instanceof A && t.id === e) return t;
 		return null;
 	}
 	getOptionByID(e) {
-		for (let t of this.data) if (t instanceof j) {
+		for (let t of this.data) if (t instanceof A) {
 			for (let n of t.options) if (n.id === e) return n;
 		} else if (t.id === e) return t;
 		return null;
@@ -524,14 +523,14 @@ var O = class {
 	}
 	getFirstOption() {
 		let e = null;
-		for (let t of this.data) if (t instanceof j ? e = t.options[0] : t instanceof A && (e = t), e) break;
+		for (let t of this.data) if (t instanceof A ? e = t.options[0] : t instanceof k && (e = t), e) break;
 		return e;
 	}
 	search(e, t) {
-		return e = e.trim(), e === "" ? this.getData(!1) : this.filter((n) => t(n, e), !0, !1);
+		return (e = e.trim()) === "" ? this.getData(!1) : this.filter((n) => t(n, e), !0, !1);
 	}
 	createOptgroupView(e, t) {
-		let n = new j({
+		let n = new A({
 			id: e.id,
 			label: e.label,
 			selectAll: e.selectAll,
@@ -543,33 +542,29 @@ var O = class {
 	filter(e, t, n = !0) {
 		let r = [];
 		return this.data.forEach((i) => {
-			if (i instanceof j) {
+			if (i instanceof A) {
 				let a = [];
 				if (i.options.forEach((i) => {
-					(!e || e(i)) && (t ? a.push(n ? new A(i) : i) : r.push(n ? new A(i) : i));
+					(!e || e(i)) && (t ? a.push(n ? new k(i) : i) : r.push(n ? new k(i) : i));
 				}), a.length > 0) {
 					if (n) {
-						let e = new j(i);
+						let e = new A(i);
 						e.options = a, r.push(e);
 					} else r.push(this.createOptgroupView(i, a));
 				}
 			}
-			i instanceof A && (!e || e(i)) && r.push(n ? new A(i) : i);
+			i instanceof k && (!e || e(i)) && r.push(n ? new k(i) : i);
 		}), r;
 	}
 	selectedOrderOptions(e) {
-		let t = [];
-		return this.selectedOrder.forEach((n) => {
-			let r = e.find((e) => e.id === n);
-			r && t.push(r);
-		}), e.forEach((e) => {
-			let n = !1;
-			t.forEach((t) => {
-				e.id === t.id && (n = !0);
-			}), n || t.push(e);
-		}), t;
+		let t = new Map(e.map((e) => [e.id, e])), n = [];
+		for (let e of this.selectedOrder) {
+			let r = t.get(e);
+			r && (n.push(r), t.delete(e));
+		}
+		return n.concat(Array.from(t.values()));
 	}
-}, N = 1e3, P = class {
+}, M = 1e3, N = class {
 	settings;
 	store;
 	callbacks;
@@ -645,7 +640,7 @@ var O = class {
 		return this.modalSessionActive === !0;
 	}
 	resolveModalView() {
-		return this.settings.alwaysOpen || this.settings.modal === "off" || !this.modalElements ? !1 : (this.modalSessionActive === null && (this.modalSessionActive = D(this.settings.modal)), this.modalSessionActive);
+		return this.settings.alwaysOpen || this.settings.modal === "off" || !this.modalElements ? !1 : (this.modalSessionActive === null && (this.modalSessionActive = E(this.settings.modal)), this.modalSessionActive);
 	}
 	createModalElements() {
 		let e = document.createElement("div");
@@ -689,7 +684,7 @@ var O = class {
 	}
 	waitForAnimation(e, t) {
 		let r = a(this.content.main, this.settings.timeoutDelay);
-		return c(this.content.main, n, r, t);
+		return s(this.content.main, n, r, t);
 	}
 	close() {
 		this.main.main.setAttribute("aria-expanded", "false"), this.main.arrow.path.setAttribute("d", this.classes.arrowClose);
@@ -823,20 +818,22 @@ var O = class {
 			e && e.remove();
 		}
 		this.settings.keepOrder && (t = this.store.selectedOrderOptions(t));
-		let n = [];
-		for (let r = 0; r < e.length; r++) {
-			let i = e[r], a = i.getAttribute("data-id");
-			a && (t.filter((e) => e.id === a, !1).length || n.push(i));
-		}
-		let r = a(this.content.main, this.settings.timeoutDelay);
-		for (let e of n) this.addClasses(e, this.classes.valueOut), l(e, "ss-valueOut", r).then(() => {
+		let n = new Set(t.map((e) => e.id)), r = Array.from(e).filter((e) => {
+			let t = e.getAttribute("data-id");
+			return t && !n.has(t);
+		}), i = a(this.content.main, this.settings.timeoutDelay);
+		for (let e of r) this.addClasses(e, this.classes.valueOut), c(e, "ss-valueOut", i).then(() => {
 			this.main.values.hasChildNodes() && this.main.values.contains(e) && this.main.values.removeChild(e);
 		});
-		e = this.main.values.childNodes;
-		for (let n = 0; n < t.length; n++) {
-			let r = !0;
-			for (let i = 0; i < e.length; i++) t[n].id === String(e[i].dataset.id) && (r = !1);
-			r && (this.settings.keepOrder || e.length === 0 ? this.main.values.appendChild(this.multipleValue(t[n])) : n === 0 ? this.main.values.insertBefore(this.multipleValue(t[n]), e[n]) : e[n - 1].insertAdjacentElement("afterend", this.multipleValue(t[n])));
+		let o = this.classes.getFirst("valueOut"), s = (e) => {
+			for (; e && e.classList.contains(o);) e = e.nextElementSibling;
+			return e;
+		}, l = /* @__PURE__ */ new Map();
+		for (let t of Array.from(e)) t.dataset.id && !t.classList.contains(o) && l.set(t.dataset.id, t);
+		let u = s(this.main.values.firstElementChild);
+		for (let e of t) {
+			let t = l.get(e.id) ?? this.multipleValue(e);
+			t === u ? u = s(t.nextElementSibling) : this.main.values.insertBefore(t, u);
 		}
 		this.updateMultipleValueDeleteVisibility();
 	}
@@ -844,8 +841,7 @@ var O = class {
 		return this.settings.isMultiple && this.settings.minSelected > 0 && this.store.getSelectedOptions().length <= this.settings.minSelected;
 	}
 	getMinimumSelectionIds() {
-		let e = this.store.getSelectedOptions();
-		return this.settings.keepOrder && (e = this.store.selectedOrderOptions(e)), e.slice(0, this.settings.minSelected).map((e) => e.id);
+		return this.store.getSelectedOptions().slice(0, this.settings.minSelected).map((e) => e.id);
 	}
 	getValueChips() {
 		return !this.settings.isMultiple || this.settings.multiString ? [] : Array.from(this.main.values.querySelectorAll("." + this.classes.getFirst("value"))).filter((e) => {
@@ -894,8 +890,8 @@ var O = class {
 				if (!(this.settings.minSelected && i.length < this.settings.minSelected) && (this.callbacks.beforeChange && (n = this.callbacks.beforeChange(i, r) === !0), n)) {
 					let e = [];
 					for (let t of i) {
-						if (t instanceof j) for (let n of t.options) n.id && e.push(n.id);
-						t instanceof A && e.push(t.id);
+						if (t instanceof A) for (let n of t.options) n.id && e.push(n.id);
+						t instanceof k && e.push(t.id);
 					}
 					this.callbacks.setSelected(e, !1), this.settings.closeOnSelect && this.requestClose("deselect", { selectionChanged: !0 }), this.callbacks.afterChange && this.callbacks.afterChange(i), this.updateDeselectAll(), this.updateMultipleValueDeleteVisibility();
 				}
@@ -966,11 +962,11 @@ var O = class {
 			input: t
 		}, a = this.settings.selectAll && this.settings.isMultiple;
 		this.settings.showSearch || (t.readOnly = !0, a ? this.addClasses(t, this.classes.hide) : this.addClasses(e, this.classes.hide)), t.type = "search", t.id = `${this.settings.id}-search`, t.placeholder = this.settings.searchPlaceholder, t.tabIndex = -1, t.setAttribute("aria-label", this.settings.searchPlaceholder), t.setAttribute("aria-autocomplete", "list"), t.setAttribute("autocapitalize", "off"), t.setAttribute("autocomplete", "off"), t.setAttribute("autocorrect", "off"), t.setAttribute("aria-hidden", "true");
-		let o = _(() => {
-			this.callbacks.search(t.value);
+		let o = g((e) => {
+			(e === "" || t.value !== "") && this.callbacks.search(t.value);
 		}, 100);
 		if (t.oninput = (e) => {
-			e.target.value !== "" && this.clearValueChipHighlight(), o();
+			e.target.value !== "" && this.clearValueChipHighlight(), o(t.value);
 		}, t.onkeydown = (e) => {
 			switch (e.key) {
 				case "ArrowUp":
@@ -1003,7 +999,7 @@ var O = class {
 					return;
 				}
 				let n = (e) => {
-					let t = new A(e);
+					let t = new k(e);
 					if (this.callbacks.addOption(t), this.settings.isMultiple) {
 						let e = this.store.getSelected();
 						e.push(t.id), this.callbacks.setSelected(e, !0);
@@ -1083,11 +1079,9 @@ var O = class {
 		let n = e.toLowerCase(), r = this.typeaheadQuery.length > 0 && [...this.typeaheadQuery].every((e) => e === n);
 		this.typeaheadTimer !== null && clearTimeout(this.typeaheadTimer), this.typeaheadTimer = setTimeout(() => {
 			this.typeaheadQuery = "", this.typeaheadTimer = null;
-		}, N);
-		let i = this.classes.getFirst("highlighted"), a = this.classes.getFirst("selected"), o = t.findIndex((e) => e.classList.contains(i));
-		o < 0 && (o = t.findIndex((e) => e.classList.contains(a)));
-		let s;
-		r ? (this.typeaheadQuery = n, s = o >= 0 ? (o + 1) % t.length : 0) : (this.typeaheadQuery += n, s = o >= 0 ? o : 0);
+		}, M);
+		let i = this.classes.getFirst("highlighted"), a = this.classes.getFirst("selected"), o = t.findIndex((e) => e.classList.contains(i)), s;
+		o < 0 && (o = t.findIndex((e) => e.classList.contains(a))), r ? (this.typeaheadQuery = n, s = o >= 0 ? (o + 1) % t.length : 0) : (this.typeaheadQuery += n, s = o >= 0 ? o : 0);
 		let c = this.findTypeaheadOption(t, this.typeaheadQuery, s);
 		c && this.highlightOption(c);
 	}
@@ -1127,7 +1121,7 @@ var O = class {
 	}
 	renderOptions(e) {
 		this.lastSearchFilterTerm = "";
-		let t = e.map((e) => e instanceof A ? [e] : e.options.map((e) => new A(e))).flat();
+		let t = e.map((e) => e instanceof k ? [e] : e.options.map((e) => new k(e))).flat();
 		if (this.lastRenderedOptions = t.filter((e) => !e.placeholder), this.content.list.innerHTML = "", this.lastRenderedOptions.length === 0) {
 			this.optionsListIsFullData = !1;
 			let e = document.createElement("div");
@@ -1138,7 +1132,7 @@ var O = class {
 			this.content.list.appendChild(e), this.repositionOpenContent();
 			return;
 		}
-		this.settings.allowDeselect && !this.settings.isMultiple && (this.store.filter((e) => e.placeholder, !1, !1).length || this.store.addOption(new A({
+		this.settings.allowDeselect && !this.settings.isMultiple && (this.store.filter((e) => e.placeholder, !1, !1).length || this.store.addOption(new k({
 			text: "",
 			value: "",
 			selected: !1,
@@ -1146,7 +1140,7 @@ var O = class {
 		}), !0));
 		let n = document.createDocumentFragment();
 		for (let t of e) {
-			if (t instanceof j) {
+			if (t instanceof A) {
 				let e = document.createElement("div");
 				this.addClasses(e, this.classes.optgroup);
 				let r = document.createElement("div");
@@ -1165,9 +1159,8 @@ var O = class {
 							this.callbacks.setSelected(n, !0);
 						} else {
 							let n = t.options.map((e) => e.id).filter((e) => e !== void 0), r = e.concat(n);
-							for (let e of t.options) e.id && !this.store.getOptionByID(e.id) && this.callbacks.addOption(new A(e));
+							for (let e of t.options) e.id && !this.store.getOptionByID(e.id) && this.callbacks.addOption(new k(e));
 							this.callbacks.setSelected(r, !0);
-							return;
 						}
 					}, this.isOptgroupAllSelected(t.options));
 					a.appendChild(e);
@@ -1183,9 +1176,9 @@ var O = class {
 					}), a.appendChild(n);
 				}
 				e.appendChild(r);
-				for (let r of t.options) e.appendChild(this.option(new A(r))), n.appendChild(e);
+				for (let r of t.options) e.appendChild(this.option(new k(r))), n.appendChild(e);
 			}
-			t instanceof A && n.appendChild(this.option(t));
+			t instanceof k && n.appendChild(this.option(t));
 		}
 		this.content.list.appendChild(n), this.setOptionsListFullData(e), this.announce(this.settings.resultsText.replace("{count}", String(this.lastRenderedOptions.length))), this.updateGlobalSelectAllState(), this.repositionOpenContent();
 	}
@@ -1211,7 +1204,7 @@ var O = class {
 		this.lastRenderedOptions = r, this.updateOptgroupVisibilityAfterSearch(n), r.length === 0 ? this.updateSearchResultsMessage(0, n) : (this.removeListSearchMessage(), this.announce(this.settings.resultsText.replace("{count}", String(r.length)))), this.updateOptgroupSelectAllStates(), this.updateGlobalSelectAllState(), this.repositionOpenContent();
 	}
 	setOptionsListFullData(e) {
-		let t = this.store.getDataOptions(!1), n = e.map((e) => e instanceof A ? [e] : e.options.map((e) => new A(e))).flat();
+		let t = this.store.getDataOptions(!1), n = e.map((e) => e instanceof k ? [e] : e.options.map((e) => new k(e))).flat();
 		if (n.length !== t.length) {
 			this.optionsListIsFullData = !1;
 			return;
@@ -1420,14 +1413,12 @@ var O = class {
 		} else this.content.main.style.margin = "-1px 0px 0px 0px";
 	}
 	setContentPosition() {
-		let e = this.main.main.getBoundingClientRect();
+		let e = this.main.main.getBoundingClientRect(), t, n;
 		if (this.settings.contentPosition === "relative") {
 			this.applyContentWidth(e);
 			return;
 		}
-		this.cancelOverflowShift();
-		let t, n;
-		this.settings.contentPosition === "fixed" ? (t = e.top + e.height, n = e.left) : (t = e.top + window.scrollY + e.height, n = e.left + window.scrollX), this.content.main.style.top = t + "px", this.content.main.style.left = n + "px", this.applyContentWidth(e);
+		this.cancelOverflowShift(), this.settings.contentPosition === "fixed" ? (t = e.top + e.height, n = e.left) : (t = e.top + window.scrollY + e.height, n = e.left + window.scrollX), this.content.main.style.top = t + "px", this.content.main.style.left = n + "px", this.applyContentWidth(e);
 		let r = this.getKnownContentWidth(e);
 		r === null ? this.overflowShiftRaf = requestAnimationFrame(() => {
 			this.overflowShiftRaf = 0, this.applyOverflowShiftFromMeasure();
@@ -1480,7 +1471,7 @@ var O = class {
 	}
 };
 // src/slim-select/mutations.ts
-function F(e, t) {
+function P(e, t) {
 	let n = {
 		classChanged: !1,
 		titleChanged: !1,
@@ -1501,7 +1492,7 @@ function F(e, t) {
 	return n;
 }
 // src/slim-select/select.ts
-var I = class {
+var F = class {
 	select;
 	onValueChange;
 	onClassChange;
@@ -1564,7 +1555,7 @@ var I = class {
 	}
 	observeCall(e) {
 		if (!this.listen) return;
-		let { classChanged: t, titleChanged: n, disabledChanged: r, optgroupOptionChanged: i, selectionChanged: a } = F(e, this.select), o = a;
+		let { classChanged: t, titleChanged: n, disabledChanged: r, optgroupOptionChanged: i, selectionChanged: a } = P(e, this.select), o = a;
 		if (t && this.onClassChange && this.onClassChange(this.select.className.split(" ")), n && this.onTitleChange && this.onTitleChange(this.select.getAttribute("title") || ""), r && this.onDisabledChange && (this.changeListen(!1), this.onDisabledChange(this.select.disabled), this.changeListen(!0)), i && this.clearLeftoverHiddenDisplay(e), i && this.onOptionsChange) {
 			if (this.isUpdating) {
 				if (this.select.options.length > 0) {
@@ -1616,7 +1607,7 @@ var I = class {
 			placeholder: e.dataset.placeholder === "true",
 			class: e.className,
 			style: e.style.cssText,
-			data: f(e.dataset)
+			data: d(e.dataset)
 		};
 	}
 	getSelectedOptions() {
@@ -1692,8 +1683,8 @@ var I = class {
 		this.isUpdating = !0, this.pendingOptionsChange = null, this.changeListen(!1);
 		let t = this.getSelectedValues();
 		this.select.innerHTML = "";
-		for (let t of e) t instanceof j && this.select.appendChild(this.createOptgroup(t)), t instanceof A && this.select.appendChild(this.createOption(t));
-		if (v(t, this.getSelectedValues()) || this.select.dispatchEvent(new Event("change", { bubbles: !0 })), this.changeListen(!0), this.isUpdating = !1, this.pendingOptionsChange !== null) {
+		for (let t of e) t instanceof A && this.select.appendChild(this.createOptgroup(t)), t instanceof k && this.select.appendChild(this.createOption(t));
+		if (_(t, this.getSelectedValues()) || this.select.dispatchEvent(new Event("change", { bubbles: !0 })), this.changeListen(!0), this.isUpdating = !1, this.pendingOptionsChange !== null) {
 			let e = this.pendingOptionsChange;
 			e.length > 0 && this.onOptionsChange ? (this.pendingOptionsChange = null, this.changeListen(!1), this.onOptionsChange(e), this.changeListen(!0)) : this.pendingOptionsChange = null;
 		}
@@ -1708,7 +1699,7 @@ var I = class {
 		return t.id = e.id, t.value = e.value, t.textContent = e.text, e.html !== "" && t.setAttribute("data-html", e.html), t.defaultSelected = e.defaultSelected, t.selected = e.selected, e.disabled && (t.disabled = !0), t.hidden = !e.display, e.placeholder && t.setAttribute("data-placeholder", "true"), e.mandatory && t.setAttribute("data-mandatory", "true"), e.class && e.class.split(" ").forEach((e) => {
 			t.classList.add(e);
 		}), e.data && typeof e.data == "object" && Object.keys(e.data).forEach((n) => {
-			t.setAttribute("data-" + E(n), e.data[n]);
+			t.setAttribute("data-" + T(n), e.data[n]);
 		}), t;
 	}
 	setupLabelHandlers() {
@@ -1725,8 +1716,8 @@ var I = class {
 		Array.from(new Set(e)).forEach((e) => {
 			if (e.__slimSelectLabelHandler) return;
 			let t = (e) => {
-				let t = e.target, n = g(t, this.select.dataset.id);
-				e.preventDefault(), !n && this.onLabelClick && this.onLabelClick();
+				let t = h(e.target, this.select.dataset.id);
+				e.preventDefault(), !t && this.onLabelClick && this.onLabelClick();
 			};
 			e.__slimSelectLabelHandler = t, e.addEventListener("click", t, {
 				capture: !0,
@@ -1755,16 +1746,16 @@ var I = class {
 	}
 };
 // src/slim-select/sync.ts
-function L(e, t) {
-	return T(e.getData(!1), t);
+function I(e, t) {
+	return w(e.getData(!1), t);
 }
-function R(e, t) {
+function L(e, t) {
 	let n = Array.isArray(t) ? t : [t], r = e.getDataOptions(!1), i = [];
 	for (let e of n) if (r.find((t) => t.id == e)) i.push(e);
 	else for (let t of r.filter((t) => t.value == e)) i.push(t.id);
 	return i;
 }
-var z = class {
+var R = class {
 	deps;
 	queue = [];
 	flushScheduled = !1;
@@ -1807,7 +1798,7 @@ var z = class {
 	}
 	applyStructure(e, t, n = !1, r = !1) {
 		let { store: i, select: a, render: o, events: s } = this.deps;
-		if (!r && L(i, e)) return;
+		if (!r && I(i, e)) return;
 		let c = i.getSelected(), l = i.validateDataArray(e);
 		if (l) {
 			s.error ? s.error(l) : this.deps.onError && this.deps.onError(l);
@@ -1815,7 +1806,7 @@ var z = class {
 		}
 		i.setData(e, n);
 		let u = i.getData(!1);
-		r || i.snapshotCatalog(), r || a.updateOptions(u), o.renderValues(), o.renderOptions(u), s.afterChange && !v(c, i.getSelected()) && s.afterChange(i.getSelectedOptions());
+		r || i.snapshotCatalog(), r || a.updateOptions(u), o.renderValues(), o.renderOptions(u), s.afterChange && !_(c, i.getSelected()) && s.afterChange(i.getSelectedOptions());
 	}
 	syncNativeSelection() {
 		let { store: e, select: t } = this.deps, n = e.getSelectedOptions(), r = e.getSelectedValues();
@@ -1824,9 +1815,9 @@ var z = class {
 				t.updateOptions(n);
 				return;
 			}
-			let r = e.getCatalogData().find((e) => e instanceof A && e.placeholder === !0);
+			let r = e.getCatalogData().find((e) => e instanceof k && e.placeholder === !0);
 			if (r) {
-				t.updateOptions([new A({
+				t.updateOptions([new k({
 					...r,
 					selected: !0
 				})]);
@@ -1836,15 +1827,19 @@ var z = class {
 		t.setSelectedByValue(r);
 	}
 	applySelection(e, t, n) {
-		let { store: r, select: i, render: a, events: o } = this.deps, s = r.getSelected(), c = R(r, e);
-		if (v(s, c)) return;
+		let { store: r, select: i, render: a, events: o } = this.deps, s = r.getSelected(), c = L(r, e);
+		if (r.keepOrder) {
+			let e = new Set(c);
+			c = [...t === "api" ? [] : s.filter((t) => e.delete(t)), ...e];
+		}
+		if (_(s, c, r.keepOrder)) return;
 		r.setSelectedBy("id", c), this.syncNativeSelection(), a.renderValues();
 		let l = a.content.search.input.value.trim();
-		l === "" ? a.canUpdateOptionSelectionInPlace() ? a.updateOptionSelection() : a.renderOptions(r.getData(!1)) : a.hasRenderedOptions() ? a.updateOptionSelection() : this.deps.search && this.deps.search(l), n && o.afterChange && !v(s, r.getSelected()) && o.afterChange(r.getSelectedOptions());
+		l === "" ? a.canUpdateOptionSelectionInPlace() ? a.updateOptionSelection() : a.renderOptions(r.getData(!1)) : a.hasRenderedOptions() ? a.updateOptionSelection() : this.deps.search && this.deps.search(l), n && o.afterChange && !_(s, r.getSelected(), r.keepOrder) && o.afterChange(r.getSelectedOptions());
 	}
 	applyAddOption(e) {
 		let { store: t, select: n, render: r, events: i } = this.deps, a = t.getSelected(), o = r.content.search.input.value.trim() !== "" && !!i.search, s = e.value ?? e.text ?? "", c = (e) => {
-			for (let t of e) if (t instanceof j) {
+			for (let t of e) if (t instanceof A) {
 				if (t.options.some((e) => (e.value ?? e.text) === s)) return !0;
 			} else if ((t.value ?? t.text) === s) return !0;
 			return !1;
@@ -1852,7 +1847,7 @@ var z = class {
 		if (!c(t.getData(!1))) {
 			if (o) {
 				let n = t.getCatalogData();
-				c(n) || t.setData([...n, new A(e)], !0), t.snapshotCatalog();
+				c(n) || t.setData([...n, new k(e)], !0), t.snapshotCatalog();
 			} else t.addOption(e), t.snapshotCatalog();
 		}
 		let l = t.getData(!1);
@@ -1860,9 +1855,9 @@ var z = class {
 			let e = t.getSelectedOptions();
 			e.length > 0 && n.updateOptions(e);
 		} else n.updateOptions(l);
-		r.renderValues(), r.renderOptions(l), i.afterChange && !v(a, t.getSelected()) && i.afterChange(t.getSelectedOptions());
+		r.renderValues(), r.renderOptions(l), i.afterChange && !_(a, t.getSelected()) && i.afterChange(t.getSelectedOptions());
 	}
-}, B = class {
+}, z = class {
 	selectEl;
 	settings;
 	cssClasses;
@@ -1893,14 +1888,14 @@ var z = class {
 			t.events && t.events.error && t.events.error(/* @__PURE__ */ Error("Element isnt of type select"));
 			return;
 		}
-		this.selectEl.dataset.ssid && this.destroy(), this.settings = new d(t.settings), t.settings?.selectAll === void 0 && this.selectEl.dataset.selectall === "true" && (this.settings.selectAll = !0), this.cssClasses = new e(t.cssClasses);
+		this.selectEl.dataset.ssid && this.destroy(), this.settings = new u(t.settings), t.settings?.selectAll === void 0 && this.selectEl.dataset.selectall === "true" && (this.settings.selectAll = !0), this.cssClasses = new e(t.cssClasses);
 		let n = [
 			"beforeOpen",
 			"afterOpen",
 			"afterClose"
 		];
-		for (let e in t.events) t.events.hasOwnProperty(e) && (n.indexOf(e) === -1 ? this.events[e] = t.events[e] : this.events[e] = _(t.events[e], 100));
-		this.settings.disabled = t.settings?.disabled ? t.settings.disabled : this.selectEl.disabled, this.settings.isMultiple = this.selectEl.multiple, this.settings.style = this.selectEl.style.cssText, this.settings.class = this.selectEl.className.split(" "), this.select = new I(this.selectEl), this.selectEl.id || (this.selectEl.id = this.settings.id), this.select.updateSelect(this.settings.id, this.settings.style, this.settings.class), this.select.hideUI(), this.select.onClassChange = (e) => {
+		for (let e in t.events) t.events.hasOwnProperty(e) && (n.indexOf(e) === -1 ? this.events[e] = t.events[e] : this.events[e] = g(t.events[e], 100));
+		this.settings.disabled = t.settings?.disabled ? t.settings.disabled : this.selectEl.disabled, this.settings.isMultiple = this.selectEl.multiple, this.settings.style = this.selectEl.style.cssText, this.settings.class = this.selectEl.className.split(" "), this.select = new F(this.selectEl), this.selectEl.id || (this.selectEl.id = this.settings.id), this.select.updateSelect(this.settings.id, this.settings.style, this.settings.class), this.select.hideUI(), this.select.onClassChange = (e) => {
 			this.settings.class = e, this.render.updateClassStyles();
 		}, this.select.onTitleChange = (e) => {
 			this.render.updateTitle(e);
@@ -1913,7 +1908,7 @@ var z = class {
 			}) : this.open());
 		};
 		let r = t.data ? t.data : this.select.getData();
-		this.store = new M(this.settings.isMultiple ? "multiple" : "single", r), t.data && this.select.updateOptions(this.store.getData());
+		this.store = new j(this.settings.isMultiple ? "multiple" : "single", r, this.settings.keepOrder), t.data && this.select.updateOptions(this.store.getData());
 		let i = {
 			open: this.open.bind(this),
 			close: this.close.bind(this),
@@ -1938,7 +1933,7 @@ var z = class {
 			beforeChange: this.events.beforeChange,
 			afterChange: this.events.afterChange
 		};
-		this.settings.modalTitle = t.settings?.modalTitle ?? m(this.selectEl), this.render = new P(this.settings, this.cssClasses, this.store, i), this.settings.timeoutDelay = a(this.render.content.main, t.settings?.timeoutDelay), this.sync = new z({
+		this.settings.modalTitle = t.settings?.modalTitle ?? p(this.selectEl), this.render = new N(this.settings, this.cssClasses, this.store, i), this.settings.timeoutDelay = a(this.render.content.main, t.settings?.timeoutDelay), this.sync = new R({
 			select: this.select,
 			store: this.store,
 			render: this.render,
@@ -1956,7 +1951,7 @@ var z = class {
 				data: e || [],
 				source: "native"
 			});
-		}, this.lifecycle = new k({
+		}, this.lifecycle = new O({
 			beforeOpen: this.events.beforeOpen,
 			afterOpen: this.events.afterOpen,
 			beforeClose: (e) => this.events.beforeClose?.(e),
@@ -1969,7 +1964,7 @@ var z = class {
 		}, {
 			timeoutDelay: this.settings.timeoutDelay,
 			waitForAnimation: (e, t) => this.render.waitForAnimation(e, t)
-		}), this.globalEvents = new O({
+		}), this.globalEvents = new D({
 			onDocumentClick: this.documentClick.bind(this),
 			onWindowResize: () => {
 				(this.settings.isOpen || this.settings.isFullOpen) && this.render.moveContent();
@@ -2010,8 +2005,7 @@ var z = class {
 		});
 	}
 	getSelected() {
-		let e = this.store.getSelectedOptions();
-		return this.settings.keepOrder && (e = this.store.selectedOrderOptions(e)), e.map((e) => e.value);
+		return this.store.getSelectedValues();
 	}
 	setSelected(e, t = !0) {
 		this.sync.enqueue({
@@ -2089,12 +2083,12 @@ var z = class {
 		this.lifecycle.destroy(), this.render.stopPositionTracking(), this.globalEvents.detach({ listenScroll: this.settings.openPosition === "auto" }), this.store.setData([]), this.render.destroy(), this.select.destroy(), delete this.selectEl.slim;
 	}
 	documentClick(e) {
-		this.settings.isOpen && e.target && !g(e.target, this.settings.id) && this.close({
+		this.settings.isOpen && e.target && !h(e.target, this.settings.id) && this.close({
 			source: "outside",
 			selectionChanged: !1
 		});
 	}
 };
-export { u as MODAL_MOBILE_BREAKPOINT, j as Optgroup, A as Option, d as Settings, B as default };
+export { l as MODAL_MOBILE_BREAKPOINT, A as Optgroup, k as Option, u as Settings, z as default };
 
 //# sourceMappingURL=slimselect.es.js.map

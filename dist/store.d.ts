@@ -28,9 +28,10 @@ export default class Store {
     private selectType;
     private data;
     private selectedOrder;
+    readonly keepOrder: boolean;
     /** Baseline option list — restored when search is cleared (API results are temporary). */
     private catalog;
-    constructor(type: 'single' | 'multiple', data: (Partial<Option> | Partial<Optgroup>)[]);
+    constructor(type: 'single' | 'multiple', data: (Partial<Option> | Partial<Optgroup>)[], keepOrder?: boolean);
     validateDataArray(data: (Partial<Option> | Partial<Optgroup>)[]): Error | null;
     validateOption(option: Partial<Option>): Error | null;
     partialToFullData(data: (Partial<Option> | Partial<Optgroup>)[]): (Option | Optgroup)[];
