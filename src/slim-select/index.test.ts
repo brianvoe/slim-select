@@ -2425,3 +2425,17 @@ describe('SlimSelect Module', () => {
     })
   })
 })
+
+describe('default searchFilter', () => {
+  test('matches a dotted capital I', () => {
+    document.body.innerHTML = '<select id="test"></select>'
+    const slim = new SlimSelect({ select: '#test' })
+    const option = { text: 'İzmir' } as Parameters<NonNullable<typeof slim.events.searchFilter>>[0]
+
+    expect(slim.events.searchFilter!(option, 'izmir')).toBe(true)
+    expect(slim.events.searchFilter!(option, 'İZM')).toBe(true)
+    expect(slim.events.searchFilter!(option, 'ankara')).toBe(false)
+
+    slim.destroy()
+  })
+})
