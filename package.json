@@ -100,6 +100,7 @@
     "sass": "^1.109.0",
     "serve": "^14.2.8",
     "typescript": "^7.0.2",
+    "vibegarden": "^0.6.23",
     "vite": "^8.4.4",
     "vite-plugin-dts": "^5.1.2",
     "vitest": "^5.1.2",
